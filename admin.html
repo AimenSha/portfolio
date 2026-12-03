@@ -1,36 +1,82 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Portfolio admin</title>
-<style>:root{--bg:#F3EFE4;--fg:#111;--ac:#FF4A1C;--li:#C6F432}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}[hidden]{display:none!important}.w{max-width:760px;margin:0 auto;padding:18px}
-input,select,textarea,button{font:inherit;padding:10px 12px;border:2px solid var(--fg);border-radius:12px;background:#fff;color:var(--fg);width:100%;margin:4px 0}button{width:auto;cursor:pointer;font-weight:600;box-shadow:3px 3px 0 var(--fg)}button.on,button.p{background:var(--li)}
-header{display:flex;justify-content:space-between;align-items:center}#tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.row{display:flex;gap:8px;align-items:center;padding:10px;border:2px solid var(--fg);border-radius:12px;margin:8px 0;background:#fff}.row span{flex:1;overflow:hidden}.row.off{opacity:.5}small{color:#666}.row button{padding:6px 10px;box-shadow:none}label{font-size:13px;font-weight:600}form{border:2px solid var(--fg);border-radius:16px;padding:14px;background:#fff;margin-top:20px}</style></head><body><div class="w">
-<div id="login"><h1>Portfolio admin</h1><input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button id="go" class="p">Sign in</button><p id="msg"></p></div>
-<div id="app" hidden><header><h2>Portfolio admin</h2><span><button id="undo" disabled>↶ Undo</button> <button id="redo" disabled>↷ Redo</button> <button id="out">Sign out</button></span></header><div id="tabs"></div><div id="list"></div>
-<form id="f"><b>Add / edit</b><label>Title *<input id="title" required></label><label>Subtitle / details<input id="subtitle"></label><label>Description<textarea id="body" rows="3"></textarea></label><label>Link (https://…)<input id="url"></label><label>Tags (comma separated)<input id="tags"></label><label>Category<select id="cat"></select></label><label>Order (small number first)<input id="sort" type="number" value="100"></label><label><input id="vis" type="checkbox" checked style="width:auto"> Visible on the site</label><label>Image / file (certificates: image · Résumé: PDF)<input id="file" type="file"></label><button class="p" type="submit">Save</button> <button type="button" id="new">Clear form</button><p id="m2"></p></form></div></div>
+<style>
+:root{--bg:#F3EFE4;--fg:#111;--li:#C6F432;--mut:#5c5a52}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,sans-serif}[hidden]{display:none!important}
+.w{max-width:820px;margin:0 auto;padding:18px 16px 90px}h1,h2{margin:0}button,input,select,textarea{font:inherit;color:var(--fg)}
+input,select,textarea{width:100%;padding:12px 14px;border:2px solid var(--fg);border-radius:12px;background:#fff}
+button{border:2px solid var(--fg);border-radius:12px;background:#fff;padding:9px 14px;font-weight:600;cursor:pointer;box-shadow:3px 3px 0 var(--fg)}button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--fg)}button:disabled{opacity:.35;box-shadow:none}
+.pri{background:var(--li)}.red{background:#ffd9d0}.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}.top div{display:flex;gap:8px;flex-wrap:wrap}
+.box{background:#fff;border:2px solid var(--fg);border-radius:16px;padding:14px 16px;margin:12px 0}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}.tabs button.on{background:var(--li)}
+.item{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--fg);border-radius:14px;padding:10px;margin:10px 0}.item.off{opacity:.55}
+.item img{width:72px;height:54px;object-fit:cover;border-radius:8px;border:2px solid var(--fg);flex:none;background:#eee}.t{flex:1;min-width:0}.t small{color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.acts button{padding:6px 10px;box-shadow:none;font-size:14px}
+.badge{display:inline-block;background:#ffe27a;border:2px solid var(--fg);border-radius:99px;padding:0 8px;font-size:12px;margin-left:6px;font-weight:600}
+#form{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;justify-content:center;overflow:auto;padding:16px;z-index:50}
+#f{background:var(--bg);border:2px solid var(--fg);border-radius:18px;padding:18px;width:100%;max-width:560px;margin:auto}
+label{display:block;margin-top:14px;font-weight:700}small.h{display:block;font-weight:400;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--fg);color:#fff;padding:12px 18px;border-radius:20px;z-index:99;max-width:90%;text-align:center}
+</style></head><body><div class="w">
+<div id="login"><h1>Portfolio admin</h1><p>Sign in to manage your website.</p><input id="em" type="email" placeholder="Email" autocomplete="username"><br><br><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><br><br><button id="go" class="pri">Sign in</button><p id="msg"></p></div>
+<div id="app" hidden>
+<div class="top"><h1>Portfolio admin</h1><div><button id="undo" disabled>↶ Undo</button><button id="redo" disabled>↷ Redo</button><button id="view">👁 View site</button><button id="out">Sign out</button></div></div>
+<div class="box">👋 <b>How this works:</b> pick a section below. You see what is on your website right now. Tap <b>＋ Add new</b> to add something, or <b>Edit / Hide / Delete</b> on any item. Changes go live straight away. Made a mistake? Tap <b>↶ Undo</b>.</div>
+<div class="tabs" id="tabs"></div><div class="box" id="help"></div><button class="pri" id="add">＋ Add new</button><div id="list"></div></div></div>
+<div id="form" hidden><form id="f"></form></div><div id="toast" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script>
-var K={cert:"Certificates",skill:"Skills",news:"News bar",edu:"Education",project:"Projects",setting:"Résumé"},CATS={cert:["cloud","data","dev","sec","more"],project:["shipped","lab"]},kind="cert",cur=null,rows=[],$=function(i){return document.getElementById(i)};
-if(/YOUR/.test(SB.url)){$("msg").textContent="Edit config.js first (Supabase URL + anon key)."}
+var T={cert:{i:"🎓",n:"Certificates",h:"Your certificates in the Credentials gallery. Each one needs a photo of the certificate.",f:["title","subtitle","cat","img"],L:{title:"Certificate name",subtitle:"Who gave it, and when",img:"Photo of the certificate",cat:"Group"},P:{title:"e.g. AWS Cloud Practitioner",subtitle:"e.g. Coursera · Jun 2025"},C:{cloud:"Cloud & AI",data:"Data & Business",dev:"Dev & Design",sec:"Security",more:"Awards & Events"}},
+skill:{i:"🛠",n:"Skills",h:"The skill chips in your tech stack.",f:["title"],L:{title:"Skill name"},P:{title:"e.g. React"}},
+news:{i:"📢",n:"News bar",h:"Messages that scroll in the bar at the very top of your site. Add what is new!",f:["title"],L:{title:"Message"},P:{title:"e.g. New certificate added: Google Cloud"}},
+edu:{i:"🏫",n:"Education",h:"Your academics timeline.",f:["title","subtitle","body"],L:{title:"School / course",subtitle:"Years",body:"Details"},P:{title:"e.g. BCA + BBA minor",subtitle:"e.g. 2025 – 2029",body:"e.g. SGPA 8.90"}},
+project:{i:"🚀",n:"Projects",h:"New projects you add appear after your main project cards. (DriveFlow and MGCP are special cards built into the code.)",f:["title","subtitle","body","tags","url","cat","img"],L:{title:"Project name",subtitle:"Status label",body:"What does it do?",tags:"Technologies (separate with commas)",url:"Project link",cat:"Where to show it",img:"Screenshot (optional)"},P:{title:"e.g. Weather App",subtitle:"e.g. Live",tags:"e.g. React, Node.js",url:"https://..."},C:{shipped:"Finished (Shipped tab)",lab:"Work in progress (In the lab tab)"}},
+setting:{i:"📄",n:"Résumé",h:"Upload your résumé as a PDF. A Résumé button then appears at the top of your site.",f:["img"],L:{img:"Your résumé (PDF file)"},P:{}}};
+var kind="cert",cur=null,rows=[],H=[],hp=0,tt,$=function(i){return document.getElementById(i)};
+if(/YOUR/.test(SB.url)){$("msg").textContent="Edit config.js first (Supabase URL + key)."}
 var sb=supabase.createClient(SB.url,SB.key);
 function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function msg(t){$("m2").textContent=t}
+function S(u){return/^(https:\/\/|assets\/|\/)/.test(u||"")?u:""}
+function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},4500)}
 function show(v){$("login").hidden=v;$("app").hidden=!v;if(v){tabs();load();sync()}}
 sb.auth.getSession().then(function(r){show(!!r.data.session)});
-$("go").onclick=function(){sb.auth.signInWithPassword({email:$("em").value,password:$("pw").value}).then(function(r){if(r.error)$("msg").textContent=r.error.message;else show(true)})};
+$("go").onclick=function(){sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}).then(function(r){if(r.error)$("msg").textContent=/credentials/i.test(r.error.message)?"Wrong email or password.":r.error.message;else show(true)})};
 $("out").onclick=function(){sb.auth.signOut().then(function(){show(false)})};
-function tabs(){$("tabs").innerHTML=Object.keys(K).map(function(k){return'<button data-k="'+k+'" class="'+(k===kind?"on":"")+'">'+K[k]+'</button>'}).join("");[].forEach.call($("tabs").children,function(b){b.onclick=function(){kind=b.dataset.k;tabs();load()}})}
-function clr(){cur=null;$("f").reset();$("cat").innerHTML=(CATS[kind]||[""]).map(function(c){return"<option>"+c+"</option>"}).join("");if(kind==="setting")$("title").value="resume"}
-$("new").onclick=clr;
-function load(){clr();sb.from("items").select("*").eq("kind",kind).order("sort").order("created_at").then(function(r){rows=r.data||[];$("list").innerHTML=rows.map(function(x,i){return'<div class="row'+(x.visible?"":" off")+'"><span>'+E(x.title)+' <small>'+E(x.subtitle||x.url||"")+'</small></span><button data-a="e" data-i="'+i+'">Edit</button><button data-a="v" data-i="'+i+'">'+(x.visible?"Hide":"Show")+'</button><button data-a="d" data-i="'+i+'">Delete</button></div>'}).join("")||"<p>Nothing yet. Add one below.</p>"})}
-$("list").onclick=function(e){var b=e.target,i=b.dataset.i;if(i==null)return;var x=rows[i];
-if(b.dataset.a==="e"){cur=x;["title","subtitle","body","url","tags","sort"].forEach(function(k){$(k).value=x[k]==null?"":x[k]});$("cat").value=x.category||"";$("vis").checked=x.visible;$("f").scrollIntoView()}
-else if(b.dataset.a==="v"){var ov=x.visible;act(function(){return sb.from("items").update({visible:!ov}).eq("id",x.id)},function(){return sb.from("items").update({visible:ov}).eq("id",x.id)})}
-else if(confirm("Delete "+x.title+"?")){var row=Object.assign({},x);act(function(){return sb.from("items").delete().eq("id",row.id)},function(){return sb.from("items").insert(row)})}};
-$("f").onsubmit=async function(e){e.preventDefault();var o={kind:kind,title:$("title").value.trim(),subtitle:$("subtitle").value,body:$("body").value,url:$("url").value,tags:$("tags").value,category:$("cat").value,sort:+$("sort").value||100,visible:$("vis").checked},fl=$("file").files[0];if(cur)o.image_url=cur.image_url;
-if(fl){var p=kind+"/"+Date.now()+"-"+fl.name.replace(/[^\w.\-]/g,"_"),u=await sb.storage.from("media").upload(p,fl,{upsert:true});if(u.error)return msg(u.error.message);var pu=sb.storage.from("media").getPublicUrl(p).data.publicUrl;if(kind==="setting")o.url=pu;else o.image_url=pu}
-if(cur){var old=Object.assign({},cur),id=cur.id;act(function(){return sb.from("items").update(o).eq("id",id)},function(){return sb.from("items").update({title:old.title,subtitle:old.subtitle,body:old.body,url:old.url,tags:old.tags,category:old.category,sort:old.sort,visible:old.visible,image_url:old.image_url}).eq("id",id)})}
-else{o.id=crypto.randomUUID();act(function(){return sb.from("items").insert(o)},function(){return sb.from("items").delete().eq("id",o.id)})}};
-var H=[],hp=0;
+$("view").onclick=function(){window.open("/","_blank")};
+function tabs(){$("tabs").innerHTML=Object.keys(T).map(function(k){return'<button data-k="'+k+'" class="'+(k===kind?"on":"")+'">'+T[k].i+" "+T[k].n+'</button>'}).join("")}
+$("tabs").onclick=function(e){var k=e.target.dataset.k;if(k){kind=k;tabs();load()}};
+function load(){sb.from("items").select("*").eq("kind",kind).order("sort").order("created_at").then(function(r){rows=r.data||[];render()})}
+function render(){var t=T[kind];$("help").innerHTML="<b>"+t.i+" "+t.n+"</b> · "+rows.length+" item"+(rows.length===1?"":"s")+"<br>"+E(t.h);
+$("add").textContent=kind==="setting"?(rows[0]?"✏️ Replace résumé":"＋ Upload résumé"):"＋ Add new";
+$("list").innerHTML=rows.map(function(x,i){var im=(kind==="cert"||kind==="project")&&S(x.image_url)?'<img src="'+E(S(x.image_url))+'" alt="">':"";
+return'<div class="item'+(x.visible?"":" off")+'">'+im+'<div class="t"><b>'+E(x.title)+(x.visible?"":'<span class="badge">Hidden</span>')+(x.category&&t.C?'<span class="badge">'+E(t.C[x.category]||x.category)+'</span>':"")+'</b><small>'+E(x.subtitle||x.url||"")+'</small><div class="acts"><button data-a="e" data-i="'+i+'">Edit</button><button data-a="v" data-i="'+i+'">'+(x.visible?"Hide":"Show")+'</button><button data-a="u" data-i="'+i+'"'+(i?"":" disabled")+'>↑</button><button data-a="n" data-i="'+i+'"'+(i<rows.length-1?"":" disabled")+'>↓</button><button class="red" data-a="x" data-i="'+i+'">Delete</button></div></div></div>'}).join("")||'<div class="box">Nothing here yet. Tap <b>＋ Add new</b> above.</div>'}
 function sync(){$("undo").disabled=!hp;$("redo").disabled=hp>=H.length}
-function act(r,u){Promise.resolve(r()).then(function(res){if(res&&res.error)return msg(res.error.message);H.length=hp;H.push({r:r,u:u});hp++;sync();load();msg("Saved ✓ (you can undo)")})}
-$("undo").onclick=function(){if(hp>0)Promise.resolve(H[--hp].u()).then(function(){sync();load();msg("Undone")})};
-$("redo").onclick=function(){if(hp<H.length)Promise.resolve(H[hp++].r()).then(function(){sync();load();msg("Redone")})};
-addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="z"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$(e.shiftKey?"redo":"undo").click()}});
+function act(r,u){Promise.resolve(r()).then(function(res){var er=Array.isArray(res)?res.filter(function(z){return z&&z.error})[0]:res;if(er&&er.error)return toast("Could not save: "+er.error.message);H.length=hp;H.push({r:r,u:u});hp++;sync();load();toast("Saved ✓ It is live on your site. Made a mistake? Tap Undo.")})}
+$("undo").onclick=function(){if(hp>0)Promise.resolve(H[--hp].u()).then(function(){sync();load();toast("Undone ↶")})};
+$("redo").onclick=function(){if(hp<H.length)Promise.resolve(H[hp++].r()).then(function(){sync();load();toast("Redone ↷")})};
+function mv(i,d){var j=i+d,a=rows.map(function(r){return{id:r.id,s:r.sort}}),b=rows.slice(),t=b[i];b[i]=b[j];b[j]=t;var nw=b.map(function(r,k){return{id:r.id,s:(k+1)*10}});
+function run(L){return Promise.all(L.map(function(x){return sb.from("items").update({sort:x.s}).eq("id",x.id)}))}act(function(){return run(nw)},function(){return run(a)})}
+$("list").onclick=function(e){var b=e.target,i=b.dataset.i,a=b.dataset.a;if(i==null)return;i=+i;var x=rows[i];
+if(a==="e")openForm(x);
+else if(a==="v"){var ov=x.visible;act(function(){return sb.from("items").update({visible:!ov}).eq("id",x.id)},function(){return sb.from("items").update({visible:ov}).eq("id",x.id)})}
+else if(a==="u")mv(i,-1);else if(a==="n")mv(i,1);
+else if(a==="x"&&confirm("Delete \""+x.title+"\" from your site? (You can tap Undo right after.)")){var row=Object.assign({},x);act(function(){return sb.from("items").delete().eq("id",row.id)},function(){return sb.from("items").insert(row)})}};
+$("add").onclick=function(){openForm(kind==="setting"&&rows[0]?rows[0]:null)};
+function openForm(x){cur=x||null;var t=T[kind],h="<h2>"+(x?"Edit":"Add new")+" · "+t.n+"</h2>";
+t.f.forEach(function(k){var L=t.L[k]||k,P=t.P[k]||"";
+if(k==="cat")h+='<label>'+L+'<select id="cat">'+Object.keys(t.C).map(function(c){return'<option value="'+c+'">'+t.C[c]+'</option>'}).join("")+'</select></label>';
+else if(k==="img")h+='<label>'+L+(x&&x.image_url&&kind!=="setting"?'<small class="h">Your current photo stays unless you choose a new one.</small>':'')+'<input id="img" type="file" accept="'+(kind==="setting"?"application/pdf":"image/*")+'"></label>';
+else if(k==="body")h+='<label>'+L+'<textarea id="body" rows="3" placeholder="'+E(P)+'"></textarea></label>';
+else h+='<label>'+L+'<input id="'+k+'" placeholder="'+E(P)+'"></label>'});
+h+='<div style="display:flex;gap:10px;margin-top:22px"><button class="pri" type="submit">Save</button><button type="button" id="cancel">Cancel</button></div>';
+$("f").innerHTML=h;$("form").hidden=false;
+if(x)t.f.forEach(function(k){if(k==="cat")$("cat").value=x.category||"";else if(k!=="img")$(k).value=x[k]||""});
+$("cancel").onclick=function(){$("form").hidden=true}}
+$("f").onsubmit=async function(e){e.preventDefault();var t=T[kind],o={kind:kind},fl=$("img")&&$("img").files[0];
+t.f.forEach(function(k){if(k==="cat")o.category=$("cat").value;else if(k!=="img")o[k]=$(k).value.trim()});
+if(kind==="setting")o.title="resume";
+if(!o.title)return toast("Please fill in the first box.");
+if(kind==="cert"&&!fl&&!(cur&&cur.image_url))return toast("Please choose a photo of the certificate.");
+if(kind==="setting"&&!fl)return toast("Please choose your PDF file.");
+if(fl){toast("Uploading…");var p=kind+"/"+Date.now()+"-"+fl.name.replace(/[^\w.\-]/g,"_"),u=await sb.storage.from("media").upload(p,fl,{upsert:true});if(u.error)return toast("Upload failed: "+u.error.message);var pu=sb.storage.from("media").getPublicUrl(p).data.publicUrl;if(kind==="setting")o.url=pu;else o.image_url=pu}
+$("form").hidden=true;
+if(cur){var old=Object.assign({},cur),id=cur.id,keys=Object.keys(o);act(function(){return sb.from("items").update(o).eq("id",id)},function(){var b={};keys.forEach(function(k){b[k]=old[k]===undefined?null:old[k]});return sb.from("items").update(b).eq("id",id)})}
+else{o.id=crypto.randomUUID();o.sort=rows.length?Math.max.apply(null,rows.map(function(r){return r.sort}))+10:10;o.visible=true;act(function(){return sb.from("items").insert(o)},function(){return sb.from("items").delete().eq("id",o.id)})}};
 </script></body></html>
