@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aimen Sha S — Web Developer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=DM+Mono:wght@400;500&family=Bebas+Neue&display=swap">
+<style>
+:root{--bg:#F3EFE4;--fg:#111;--card:#fff;--ac:#FF4A1C;--lime:#C6F432;--mut:#5c5a52;--sh:6px 6px 0 var(--fg);
+--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--fg:#F3EFE4;--card:#1c1c1c;--mut:#a8a69c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212;--fg:#F3EFE4;--card:#1c1c1c;--mut:#a8a69c;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--f);overflow-x:hidden}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.m{font:500 12px var(--m);letter-spacing:.06em;text-transform:uppercase}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--ac);z-index:99}
+nav{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:2px solid var(--fg)}
+nav .wrap{display:flex;align-items:center;gap:6px;height:60px}
+.logo{font:800 24px var(--f);margin-right:auto}.logo i{color:var(--ac);font-style:normal}
+nav a.l{padding:6px 12px;border-radius:99px;font:500 12px var(--m);text-transform:uppercase}nav a.l:hover{background:var(--lime);color:#111}
+#th{width:38px;height:38px;border:2px solid var(--fg);border-radius:50%;background:var(--card);color:var(--fg);cursor:pointer;font-size:16px}
+@media(max-width:640px){nav a.l{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:2px solid var(--fg);border-radius:99px;background:var(--card);color:var(--fg);font:600 15px var(--f);cursor:pointer;box-shadow:4px 4px 0 var(--fg);transition:transform .15s,box-shadow .15s,background .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--fg)}.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--fg)}
+.btn.pri{background:var(--ac);color:#111}.btn.sm{padding:8px 14px;font-size:13px;box-shadow:3px 3px 0 var(--fg)}.btn.on{background:var(--lime);color:#111}
+/* hero */
+#hero{padding:56px 0 40px;position:relative}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:2px solid var(--fg);border-radius:99px;background:var(--lime);color:#111;transform:rotate(-3deg)}
+.dot{width:10px;height:10px;border-radius:50%;background:#12a150;animation:p 1.6s infinite}@keyframes p{50%{box-shadow:0 0 0 7px rgba(18,161,80,.0);transform:scale(1.2)}0%{box-shadow:0 0 0 0 rgba(18,161,80,.6)}}
+#name{font:800 clamp(64px,19vw,260px)/.82;letter-spacing:-.05em;margin:26px 0 24px;text-transform:uppercase}
+#name span{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1),color .2s}#name span:hover{transform:translateY(-.12em) rotate(-6deg);color:var(--ac)}
+#name .l2{display:block}
+.roles{display:flex;flex-wrap:wrap;gap:10px}.roles b{padding:8px 16px;border:2px solid var(--fg);border-radius:99px;font:600 15px var(--f);background:var(--card)}
+.roles b:nth-child(2){background:var(--ac);color:#111;transform:rotate(2deg)}.roles b:nth-child(3){background:var(--fg);color:var(--bg)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+/* marquee */
+.mq{border-block:2px solid var(--fg);background:var(--fg);color:var(--bg);overflow:hidden;white-space:nowrap;padding:14px 0;margin:50px 0 0}
+.mq div{display:inline-block;animation:mq 26s linear infinite;font:800 28px var(--f);text-transform:uppercase}.mq:hover div{animation-play-state:paused}.mq em{color:var(--ac);font-style:normal;margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:90px 0}
+h2{font:800 clamp(40px,8vw,96px)/.9;letter-spacing:-.04em;margin:10px 0 40px;text-transform:uppercase}h2 u{text-decoration:none;background:var(--lime);color:#111;padding:0 .15em;border-radius:.12em}
+.rv{opacity:0;transform:translateY(40px) rotate(.6deg);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+/* tabs */
+.tabs{display:inline-flex;gap:10px;margin-bottom:30px}.tab{padding:10px 20px;border:2px solid var(--fg);border-radius:99px;background:var(--card);color:var(--fg);font:500 13px var(--m);cursor:pointer;text-transform:uppercase}.tab.on{background:var(--fg);color:var(--bg)}
+.pane{display:none}.pane.on{display:block;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{opacity:0;transform:scale(.97)}}
+/* cards */
+.card{border:2px solid var(--fg);border-radius:22px;background:var(--card);box-shadow:var(--sh);padding:28px;position:relative;transition:transform .2s ease-out;will-change:transform}
+.card h3{font:800 clamp(26px,3.6vw,40px)/1;letter-spacing:-.03em;margin:12px 0}.card p{color:var(--mut)}
+.num{position:absolute;top:14px;right:22px;font:800 64px/1 var(--f);color:transparent;-webkit-text-stroke:2px var(--fg);opacity:.35}
+.st{display:inline-block;padding:4px 12px;border:2px solid var(--fg);border-radius:99px;font:500 11px var(--m);text-transform:uppercase;background:var(--lime);color:#111}.st.o{background:var(--ac)}.st.g{background:var(--card);color:var(--fg)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.tag{font:400 12px var(--m);padding:4px 10px;border:1.5px dashed var(--fg);border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.two{display:grid;gap:26px;margin-bottom:34px}.pv{display:none;margin:22px 0 4px;border:2px solid var(--fg);border-radius:16px;overflow:hidden;background:var(--card)}.pv.open{display:block}
+.bt{display:flex;gap:7px;align-items:center;padding:10px 14px;border-bottom:2px solid var(--fg);background:var(--lime);color:#111}.bt i{width:11px;height:11px;border:2px solid #111;border-radius:50%}.bt span{font:12px var(--m);margin-left:8px}
+.stage{display:flex;justify-content:center;background:repeating-linear-gradient(45deg,var(--bg),var(--bg) 10px,transparent 10px,transparent 20px)}.stage iframe{width:100%;max-width:100%;height:440px;border:0;background:#fff;transition:width .5s cubic-bezier(.3,1.3,.5,1)}.stage.mob iframe{width:375px}
+.note{padding:10px 14px;color:var(--mut);font:12px var(--m)}
+/* whatsapp */
+.wa{border:2px solid var(--fg);border-radius:22px;box-shadow:var(--sh);overflow:hidden;background:#e6dfd1;display:flex;flex-direction:column;color:#111;min-height:360px}
+.wh{background:#0b6b5b;color:#fff;padding:12px 16px;display:flex;gap:10px;align-items:center;font-weight:600}.wh small{display:block;font:11px var(--m);opacity:.8;font-weight:400}.av{width:34px;height:34px;border-radius:50%;background:var(--lime);border:2px solid #111}
+#chat{flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:270px}
+.msg{max-width:85%;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.4;white-space:pre-line;animation:pop .3s;border:1.5px solid #111}.msg.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}.msg.me{background:var(--lime);align-self:flex-end;border-top-right-radius:2px}
+.qr{display:flex;gap:8px;padding:10px;background:#fff;border-top:2px solid #111}.qr button{flex:1;padding:10px 4px;border:2px solid #111;border-radius:10px;background:#fff;font:600 13px var(--f);cursor:pointer;color:#111;transition:.15s}.qr button:hover{background:var(--ac);transform:translateY(-2px)}
+.typing{display:flex;gap:4px;padding:12px}.typing i{width:6px;height:6px;border-radius:50%;background:#555;animation:t 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes t{50%{opacity:.2;transform:translateY(-4px)}}
+.lab,.bento{display:grid;gap:26px}
+@media(min-width:900px){.two.a{grid-template-columns:1.25fr 1fr;align-items:start}.lab{grid-template-columns:repeat(3,1fr)}.bento{grid-template-columns:repeat(6,1fr)}.b1{grid-column:span 3}.b2{grid-column:span 3;grid-row:span 2}.b3{grid-column:span 3}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.chip{padding:8px 14px;border:2px solid var(--fg);border-radius:99px;font:500 14px var(--m);background:var(--bg);transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}.chip:hover{background:var(--lime);color:#111;transform:rotate(-5deg) scale(1.1)}
+ul.cert{list-style:none;padding:0;margin-top:14px;display:grid;gap:10px}ul.cert li{padding:10px 14px;border:2px solid var(--fg);border-radius:12px;font-weight:600;font-size:15px;background:var(--bg)}ul.cert li::before{content:"★ ";color:var(--ac)}
+#contact{background:var(--lime);color:#111;border-top:2px solid var(--fg);padding:100px 0 60px;margin-top:50px}
+#contact h2{font-size:clamp(46px,12vw,170px)}#contact .btn{background:#fff;color:#111;border-color:#111;box-shadow:4px 4px 0 #111}#contact .btn.pri{background:var(--ac)}
+#cur{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--ac);border:2px solid var(--fg);pointer-events:none;z-index:200;mix-blend-mode:normal;transition:width .2s,height .2s,margin .2s;display:none}
+@media(pointer:fine){#cur{display:block}}
+#cur.big{width:56px;height:56px;margin:-19px 0 0 -19px;opacity:.55}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+#hero{overflow:hidden}#bubbles{position:absolute;inset:0 0 90px 0;pointer-events:none;z-index:5}
+.bb{position:absolute;border:2px solid var(--fg);border-radius:50%;box-shadow:3px 3px 0 var(--fg);font:500 12px var(--m);cursor:pointer;pointer-events:auto;display:grid;place-items:center;padding:0;animation:bob var(--d) ease-in-out infinite alternate}
+.bb::after{content:"";position:absolute;left:18%;top:14%;width:26%;height:15%;border-radius:50%;background:rgba(255,255,255,.7);transform:rotate(-30deg)}
+.bc0{background:var(--ac);color:#111}.bc1{background:var(--lime);color:#111}.bc2{background:var(--card);color:var(--fg)}.bc3{background:var(--fg);color:var(--bg)}
+@keyframes bob{from{transform:translate(0,0) rotate(-5deg)}to{transform:translate(var(--dx),var(--dy)) rotate(6deg)}}
+.pt{position:absolute;width:11px;height:11px;border-radius:50%;border:2px solid var(--fg);pointer-events:none}.rg{position:absolute;border:3px solid var(--fg);border-radius:50%;pointer-events:none}
+.shots{display:flex;gap:18px;overflow-x:auto;padding:6px 4px 26px;margin-bottom:34px;scroll-snap-type:x mandatory}.shots figure{flex:0 0 210px;scroll-snap-align:start}
+.shots img{width:100%;display:block;border:2px solid var(--fg);border-radius:18px;box-shadow:var(--sh);cursor:zoom-in;transition:transform .2s}.shots img:hover{transform:rotate(-2deg) translateY(-4px)}
+.shots figcaption{font:500 12px var(--m);margin-top:12px;color:var(--mut)}
+.qr{flex-wrap:wrap}.qr button{flex:1 1 40%}
+.flb{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}.fl{padding:8px 16px;border:2px solid var(--fg);border-radius:99px;background:var(--card);color:var(--fg);font:500 12px var(--m);cursor:pointer;text-transform:uppercase}.fl.on{background:var(--lime);color:#111}
+.certs{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.cert-i{border:2px solid var(--fg);border-radius:16px;background:var(--card);box-shadow:var(--sh);overflow:hidden;cursor:zoom-in;transition:transform .2s}.cert-i:hover{transform:translate(-3px,-3px) rotate(-.6deg)}
+.cert-i img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block;border-bottom:2px solid var(--fg)}.cert-i div{padding:12px 14px}.cert-i b{display:block;font:600 14px/1.3 var(--f)}.cert-i span{font:12px var(--m);color:var(--mut)}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:300;padding:20px;cursor:zoom-out}#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border:3px solid #fff;border-radius:12px;background:#fff}#cur{z-index:400!important}
+.shots.wide figure{flex:0 0 min(520px,86vw)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin:20px 0}.stats div{border:2px solid var(--fg);border-radius:14px;padding:12px 14px;background:var(--bg)}.stats b{display:block;font:800 30px/1.1 var(--f);letter-spacing:-.03em}.stats span{font:12px var(--m);color:var(--mut)}
+#news{display:flex;align-items:center;background:var(--lime);color:#111;border-bottom:2px solid var(--fg);font:500 13px var(--m);overflow:hidden}#news b{flex:none;padding:8px 14px;background:var(--ac);border-right:2px solid var(--fg)}.nz{overflow:hidden;white-space:nowrap;flex:1}#nzi{display:inline-block;padding:8px 0;animation:mq 45s linear infinite}#nzi i{font-style:normal;margin:0 26px}#news:hover #nzi{animation-play-state:paused}
+.me{display:grid;gap:26px}@media(min-width:900px){.me{grid-template-columns:1fr 1.4fr}}
+.scw{position:relative;width:min(280px,100%);aspect-ratio:1;margin:0 auto;border:2px solid var(--fg);border-radius:50%;overflow:hidden}.scw img,.scw canvas{position:absolute;inset:0;width:100%;height:100%}.scw img{object-fit:cover}.scw canvas{touch-action:none;cursor:crosshair;transition:opacity .6s}
+#bc{perspective:1100px;width:min(100%,440px);margin:18px auto;touch-action:pan-y;cursor:grab}#bci{position:relative;width:100%;height:100%;transform-style:preserve-3d}#bci img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4.7%/7.5%;box-shadow:var(--sh);-webkit-user-drag:none}#bci img.bk{transform:rotateY(180deg)}
+.tl{list-style:none;padding:0;margin-top:14px;display:grid;gap:18px}.tl li{border-left:4px solid var(--ac);padding:2px 0 2px 14px}.tl b{display:block;font:800 19px/1.2 var(--f)}.tl span{font:12px var(--m);color:var(--mut)}.tl p{font-size:14.5px;margin-top:4px}
+.ph{width:100%;display:block;max-height:440px;object-fit:contain;object-position:top;background:#fff}
+#snd{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70}
+.shots img{height:auto!important;object-fit:contain}.shots figure{align-self:flex-start}@media(max-width:700px){.shots.wide figure{flex-basis:100%}}
+#news{gap:12px;background:var(--fg);color:var(--bg);font:500 12px var(--m);padding:0 12px;height:34px;border-bottom:0}#news b{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:0;border-radius:99px;background:var(--lime);color:#111;font-size:10px;letter-spacing:.08em}#news b::before{content:"";width:6px;height:6px;border-radius:50%;background:#12a150;animation:p 1.6s infinite}.nz{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}#nzi{padding:0;line-height:34px;animation-duration:70s}#nzi i{color:var(--ac);margin:0 24px}
+#bc{position:relative;filter:drop-shadow(0 24px 26px rgba(0,0,0,.38))}.cf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4.5%/7.2%;overflow:hidden}.cf.bk{transform:rotateY(180deg)}#bci .cf img{position:static;width:100%;height:100%;display:block;box-shadow:none;border-radius:0;backface-visibility:visible;pointer-events:none}
+.gl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.28) 49%,transparent 60%);background-size:300% 100%;background-position:var(--gp,100%) 0}#snd.on{background:var(--lime);color:#111}
+.cf{border-radius:6.5%/10.4%}
+.cf{container-type:inline-size;border-radius:4.8%/7.7%}.cfa{background:#141414}.cfb{background:#000}.wv{position:absolute;inset:0;width:100%;height:100%}.wv path{fill:none;vector-effect:non-scaling-stroke}
+#bci .cf img.av{position:absolute;left:6.6%;top:10.5%;width:16.4%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.tx{position:absolute;left:6.6%;bottom:10%;color:#fff}.tx b{display:block;font:400 11.5cqw/1 'Bebas Neue',Impact,sans-serif}.tx span{font:500 3.5cqw var(--f)}
+.bn{position:absolute;inset:0;display:grid;place-content:center;transform:rotate(-12deg);color:#e8582b}.bn b{display:block;font:800 15cqw/.95 var(--f);letter-spacing:-.03em;text-transform:uppercase}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<button id="snd" class="btn sm" aria-label="Toggle music">🔇 Music</button><div id="news"><b>NEW</b><div class="nz"><div id="nzi">DriveFlow WhatsApp bot is live — book classes and check fees right inside WhatsApp<i>✦</i>DriveFlow WhatsApp bot is live — book classes and check fees right inside WhatsApp<i>✦</i>DriveFlow WhatsApp bot is live — book classes and check fees right inside WhatsApp<i>✦</i>DriveFlow WhatsApp bot is live — book classes and check fees right inside WhatsApp<i>✦</i>DriveFlow WhatsApp bot is live — book classes and check fees right inside WhatsApp<i>✦</i></div></div></div><div id="bar"></div><div id="cur"></div>
+<nav><div class="wrap"><a class="logo" href="#hero">AS<i>.</i></a><a class="l" href="#work">Work</a><a class="l" href="#me">About</a><a class="l" href="#contact">Contact</a><button id="th" aria-label="Toggle theme">◐</button></div></nav>
+
+<header id="hero"><div id="bubbles"></div><div class="wrap">
+  <span class="pill m"><span class="dot"></span>Available for Collaborations</span>
+  <h1 id="name" aria-label="Aimen Sha S"></h1>
+  <div class="roles"><b>Web Developer</b><b>BCA</b><b>Artificial Intelligence</b></div><p class="m" id="pc" style="margin-top:18px">🫧 Pop the bubbles · 0 popped</p>
+  <div class="cta">
+    <a class="btn pri" href="#work">See my projects ↓</a>
+    <a class="btn" href="https://github.com/AimenSha" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn" href="#contact">Say hi</a><a class="btn" id="resumeBtn" href="#" target="_blank" rel="noopener" hidden>Résumé ↓</a><a class="btn" href="https://invite.duolingo.com/profile-share/AimenSha?via=share_profile_qr" target="_blank" rel="noopener">Duolingo ↗</a>
+  </div>
+</div>
+<div class="mq"><div id="mq">Node.js<em>✦</em>Express<em>✦</em>JavaScript<em>✦</em>Python<em>✦</em>PostgreSQL<em>✦</em>Supabase<em>✦</em>C++<em>✦</em>HTML5<em>✦</em>CSS3<em>✦</em>Git<em>✦</em>Node.js<em>✦</em>Express<em>✦</em>JavaScript<em>✦</em>Python<em>✦</em>PostgreSQL<em>✦</em>Supabase<em>✦</em>C++<em>✦</em>HTML5<em>✦</em>CSS3<em>✦</em>Git<em>✦</em>Node.js<em>✦</em>Express<em>✦</em>JavaScript<em>✦</em>Python<em>✦</em>PostgreSQL<em>✦</em>Supabase<em>✦</em>C++<em>✦</em>HTML5<em>✦</em>CSS3<em>✦</em>Git<em>✦</em>Node.js<em>✦</em>Express<em>✦</em>JavaScript<em>✦</em>Python<em>✦</em>PostgreSQL<em>✦</em>Supabase<em>✦</em>C++<em>✦</em>HTML5<em>✦</em>CSS3<em>✦</em>Git<em>✦</em></div></div></header>
+
+<section id="work"><div class="wrap">
+  <p class="m rv">( 01 ) Work</p><h2 class="rv">Things I <u>shipped</u></h2>
+  <div class="tabs"><button class="tab on" data-t="shipped">Shipped</button><button class="tab" data-t="lab">In the lab</button></div>
+
+  <div class="pane on" id="shipped">
+    <div class="two a">
+      <article class="card tilt rv"><span class="num">01</span><span class="st">● Live</span>
+        <h3>DriveFlow</h3><p style="color:var(--fg);font-weight:600;margin-bottom:8px">WhatsApp Business Automation &amp; Driving School Portal</p>
+        <p>Full-stack WhatsApp Business API bot and web management portal automating driving class balances, slot scheduling, fee tracking, and live tutor location sharing.</p>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Supabase</span><span class="tag">WhatsApp Cloud API</span><span class="tag">Vercel</span></div>
+        <div class="row"><span class="tag">🔒 Admin dashboard is PIN-protected</span></div>
+      </article>
+      <div class="wa rv"><div class="wh"><div class="av"></div><div>DriveFlow Bot<small>online · tap a button (demo)</small></div></div>
+        <div id="chat"></div>
+        <div class="qr"></div></div>
+    </div>
+    <p class="m" style="margin:0 0 12px">Real bot · screenshots from the live WhatsApp flow</p><div class="shots"><figure><img src="assets/img_01.jpg" alt="DriveFlow WhatsApp bot screenshot"><figcaption>Smart menu: remaining classes + one-tap actions</figcaption></figure><figure><img src="assets/img_02.jpg" alt="DriveFlow WhatsApp bot screenshot"><figcaption>Step 1–2: pick vehicle, then day &amp; session</figcaption></figure><figure><img src="assets/img_03.jpg" alt="DriveFlow WhatsApp bot screenshot"><figcaption>Step 3: 30-min slot → booking confirmed ✅</figcaption></figure><figure><img src="assets/img_04.jpg" alt="DriveFlow WhatsApp bot screenshot"><figcaption>My Bookings &amp; live Fee Status</figcaption></figure></div>
+
+    <article class="card tilt rv"><span class="num">02</span><span class="st">● Live</span>
+      <h3>MGCP Fee Portal</h3><p style="color:var(--fg);font-weight:600;margin-bottom:8px">College Fee Management System</p>
+      <p>Full-stack fee management and student portal built and deployed for college administration with authentication and real-time database tracking.</p>
+      <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Node.js</span><span class="tag">Neon PostgreSQL</span><span class="tag">Render</span><span class="tag">Vercel</span></div>
+      <div class="row"><button class="btn sm tgl" data-p="pv2">▶ Live preview</button><a class="btn sm" href="https://mgcp-fee-portal-two.vercel.app" target="_blank" rel="noopener">Launch ↗</a></div>
+      <div class="pv" id="pv2"><div class="bt"><i></i><i></i><i></i><span>mgcp-fee-portal-two.vercel.app</span><span style="margin-left:auto;display:flex;gap:6px"><button class="btn sm vp on" data-v="d">Desktop</button><button class="btn sm vp" data-v="m">Mobile</button></span></div>
+        <div class="stage" id="stg"><img class="ph" data-from=".shots.wide img" alt="MGCP preview"><iframe hidden data-src="https://mgcp-fee-portal-two.vercel.app" title="MGCP Fee Portal preview"></iframe></div><div class="row" style="padding:10px 14px"><button class="btn sm live">⚡ Load live embed</button></div><p class="note">Blank? Hit “Launch ↗”.</p></div><p class="m" style="margin:22px 0 12px">Portal screenshots · tap to zoom</p><div class="shots wide" style="margin-bottom:0"><figure><img src="assets/img_05.jpg" alt="MGCP Fee Portal screenshot"><figcaption>Sign-in for students &amp; college staff</figcaption></figure><figure><img src="assets/img_06.jpg" alt="MGCP Fee Portal screenshot"><figcaption>Student dashboard: fee overview, receipts &amp; semester progress</figcaption></figure></div>
+    </article><div style="margin-top:34px"><article class="card tilt rv"><span class="num">03</span><span class="st">● Live</span><h3>This Portfolio</h3><p>The site you’re on: hand-built with HTML, CSS and vanilla JS. 3D tilt cards, a scratch-to-reveal photo, a spinning business card, WebAudio music and a WhatsApp-bot simulator.</p><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">WebAudio</span></div><a class="btn sm" href="https://github.com/AimenSha/Personal-website" target="_blank" rel="noopener">Source ↗</a></article></div>
+  <div class="lab" id="cmsProj" style="margin-top:26px"></div></div>
+
+  <div class="pane" id="lab"><div class="lab">
+    <article class="card tilt"><span class="num">A</span><span class="st o">In development</span><h3>Root Links</h3><p>An AI-assisted interactive family tree and relationship network builder featuring unique shareable keys for automatic branch linking.</p></article>
+    <article class="card tilt"><span class="num">B</span><span class="st g">Coming soon</span><h3>Telegram Bot</h3><p>Automated utility and workflow bot.</p></article>
+    <article class="card tilt"><span class="num">C</span><span class="st g">Queued</span><h3>Cross-Platform App</h3><p>Next-generation mobile/web application in planning.</p></article>
+  </div></div>
+</div></section>
+
+<section id="me" style="padding-top:20px"><div class="wrap"><p class="m rv">( 02 ) About me</p><h2 class="rv">Hi, I’m <u>Aimen</u></h2><div class="me"><article class="card rv"><div class="scw"><img src="assets/img_07.jpg" alt="Aimen Sha S"><canvas id="scr"></canvas></div><p class="m" id="scm" style="margin-top:14px;text-align:center">↑ scratch to reveal who’s behind the code</p></article><article class="card rv"><span class="m">About</span><p style="margin:12px 0;color:var(--fg)">I’m a BCA student at Mar Gregorios College of Arts and Science, Punnapra, specializing in Web Development with applied training in Artificial Intelligence, alongside a BBA minor.</p><p>My focus is the intersection of scalable software engineering, modern web technologies and data-driven systems. I pair technical depth with business fundamentals and aim for practical, real-world utility.</p><p style="margin-top:12px">Currently growing my hands-on experience through cybersecurity and systems-security work, bridging robust application development and proactive defense.</p><div class="tags"><span class="tag">Web Development</span><span class="tag">AI</span><span class="tag">Cybersecurity</span><span class="tag">Business</span></div><p class="m">Always open to collaborating — let’s connect.</p></article></div><div class="me" style="margin-top:26px"><article class="card rv"><span class="m">Digital business card · drag to spin, tap to flip</span><div id="bc" style="aspect-ratio:1.599"><div id="bci"><div class="cf cfa"><svg class="wv" viewBox="0 0 800 500" preserveAspectRatio="none"><path d="M-20 -20 C 150 -90, 250 50, 420 -20 S 700 -90, 840 -20" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 14 C 150 -56, 250 84, 420 14 S 700 -56, 840 14" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 48 C 150 -22, 250 118, 420 48 S 700 -22, 840 48" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 82 C 150 12, 250 152, 420 82 S 700 12, 840 82" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 116 C 150 46, 250 186, 420 116 S 700 46, 840 116" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 150 C 150 80, 250 220, 420 150 S 700 80, 840 150" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 184 C 150 114, 250 254, 420 184 S 700 114, 840 184" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 218 C 150 148, 250 288, 420 218 S 700 148, 840 218" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 252 C 150 182, 250 322, 420 252 S 700 182, 840 252" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 286 C 150 216, 250 356, 420 286 S 700 216, 840 286" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 320 C 150 250, 250 390, 420 320 S 700 250, 840 320" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 354 C 150 284, 250 424, 420 354 S 700 284, 840 354" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 388 C 150 318, 250 458, 420 388 S 700 318, 840 388" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 422 C 150 352, 250 492, 420 422 S 700 352, 840 422" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 456 C 150 386, 250 526, 420 456 S 700 386, 840 456" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 490 C 150 420, 250 560, 420 490 S 700 420, 840 490" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 524 C 150 454, 250 594, 420 524 S 700 454, 840 524" stroke="rgba(255,255,255,.07)" stroke-width="2"/><path d="M-20 558 C 150 488, 250 628, 420 558 S 700 488, 840 558" stroke="rgba(255,255,255,.07)" stroke-width="2"/></svg><img class="av" src="assets/img_08.jpg" alt=""><div class="tx"><b>AIMEN SHA S</b><span>Web Developer | BCA | Artificial Intelligence</span></div><i class="gl"></i></div><div class="cf cfb bk"><svg class="wv" viewBox="0 0 800 500" preserveAspectRatio="none"><path d="M-20 -20 C 150 -90, 250 50, 420 -20 S 700 -90, 840 -20" stroke="#6b6b63" stroke-width="2.5"/><path d="M-20 105 C 150 35, 250 175, 420 105 S 700 35, 840 105" stroke="#6b6b63" stroke-width="2.5"/><path d="M-20 230 C 150 160, 250 300, 420 230 S 700 160, 840 230" stroke="#6b6b63" stroke-width="2.5"/><path d="M-20 355 C 150 285, 250 425, 420 355 S 700 285, 840 355" stroke="#6b6b63" stroke-width="2.5"/><path d="M-20 480 C 150 410, 250 550, 420 480 S 700 410, 840 480" stroke="#6b6b63" stroke-width="2.5"/></svg><div class="bn"><b>Aimen</b><b>Sha S</b></div><i class="gl"></i></div></div></div><a class="btn sm" href="https://www.linkedin.com/in/aimen-sha-s" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></article><article class="card rv"><span class="m">Academics</span><ul class="tl" id="eduBox"><li><b>BCA + BBA minor</b><span>Mar Gregorios College of Arts &amp; Science · 2025 – 2029</span><p>Computer Applications, Web Development &amp; AI add-on. SGPA 8.90 in Semester 1.</p></li><li><b>Higher Secondary · Computer Science</b><span>Holy Family HSS · 2023 – 2025</span><p>85%. Sub-District IT Mela: “A” grade in Animation, two years running.</p></li><li><b>SSLC</b><span>Holy Family HSS · 2023</span><p>100%. Little KITEs IT club member, A grade.</p></li></ul></article></div></div></section><section id="about" style="padding-top:20px"><div class="wrap">
+  <p class="m rv">( 03 ) Skills</p><h2 class="rv">Stack, <u>studies</u> &amp; stars</h2>
+  <div class="bento">
+    <article class="card b1 rv"><span class="m">Education</span><h3>Bachelor of Computer Applications</h3><p>BCA — Web Development &amp; AI Add-on, plus a BBA Minor.<br>Mar Gregorios College of Arts and Science, Alappuzha, Kerala.</p></article>
+    <article class="card b2 rv"><span class="m">Core tech stack</span><div class="chips" id="skillsBox"><span class="chip">C</span><span class="chip">C++</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Python</span><span class="chip">SQL · PostgreSQL / Supabase</span><span class="chip">Git &amp; GitHub</span></div></article>
+    <article class="card b3 rv"><span class="m">Certifications</span><ul class="cert"><li>Microsoft Azure Cognitive Services &amp; Computer Vision</li><li>AWS VPC</li><li>TATA GenAI Data Analytics</li><li>Google Ads</li><li>UN University Net Zero 101</li></ul><a class="btn sm" href="#certs" style="margin-top:16px">All 23 certificates ↓</a></article>
+  </div>
+</div></section>
+
+<section id="certs" style="padding-top:20px"><div class="wrap"><p class="m rv">( 04 ) Credentials</p><h2 class="rv">Certified <u>&amp; curious</u></h2><div class="flb"><button class="fl on" data-f="all">All</button><button class="fl" data-f="cloud">Cloud &amp; AI</button><button class="fl" data-f="data">Data &amp; Biz</button><button class="fl" data-f="dev">Dev &amp; Design</button><button class="fl" data-f="sec">Security</button><button class="fl" data-f="more">Awards &amp; Events</button></div><div class="certs" id="certBox"><figure class="cert-i rv" data-c="cloud"><img src="assets/img_09.jpg" alt="Computer Vision App with Azure Cognitive Services" loading="lazy"><div><b>Computer Vision App with Azure Cognitive Services</b><span>Microsoft · Coursera · Jun 2025</span></div></figure><figure class="cert-i rv" data-c="cloud"><img src="assets/img_10.jpg" alt="Create a Virtual Private Cloud (VPC) Using AWS" loading="lazy"><div><b>Create a Virtual Private Cloud (VPC) Using AWS</b><span>Coursera · Jun 2025</span></div></figure><figure class="cert-i rv" data-c="cloud"><img src="assets/img_11.jpg" alt="GenAI Powered Data Analytics Job Simulation" loading="lazy"><div><b>GenAI Powered Data Analytics Job Simulation</b><span>TATA · Forage · Jul 2025</span></div></figure><figure class="cert-i rv" data-c="cloud"><img src="assets/img_12.jpg" alt="Exploring Cloud Computing" loading="lazy"><div><b>Exploring Cloud Computing</b><span>IBM SkillsBuild · Nov 2026</span></div></figure><figure class="cert-i rv" data-c="cloud"><img src="assets/img_13.jpg" alt="Getting Started with OpenShift AI for Future Careers" loading="lazy"><div><b>Getting Started with OpenShift AI for Future Careers</b><span>Red Hat × ipsr solutions · Webinar · Nov 2026</span></div></figure><figure class="cert-i rv" data-c="cloud"><img src="assets/img_14.jpg" alt="AI For All — AI Aware" loading="lazy"><div><b>AI For All — AI Aware</b><span>Intel · CBSE · May 2025</span></div></figure><figure class="cert-i rv" data-c="cloud"><img src="assets/img_15.jpg" alt="AI For All — AI Appreciate" loading="lazy"><div><b>AI For All — AI Appreciate</b><span>Intel · CBSE · May 2025</span></div></figure><figure class="cert-i rv" data-c="data"><img src="assets/img_16.jpg" alt="Business Analysis &amp; Process Management" loading="lazy"><div><b>Business Analysis &amp; Process Management</b><span>Coursera · Jun 2025</span></div></figure><figure class="cert-i rv" data-c="data"><img src="assets/img_17.jpg" alt="Intro to Business Analysis Using Spreadsheets" loading="lazy"><div><b>Intro to Business Analysis Using Spreadsheets</b><span>Coursera · Jun 2025</span></div></figure><figure class="cert-i rv" data-c="data"><img src="assets/img_18.jpg" alt="Getting Started with Microsoft Excel" loading="lazy"><div><b>Getting Started with Microsoft Excel</b><span>Coursera · Jun 2025</span></div></figure><figure class="cert-i rv" data-c="data"><img src="assets/img_19.jpg" alt="Project Management Tracker using Excel" loading="lazy"><div><b>Project Management Tracker using Excel</b><span>Coursera · Jun 2025</span></div></figure><figure class="cert-i rv" data-c="data"><img src="assets/img_20.jpg" alt="Google Ads for Beginners" loading="lazy"><div><b>Google Ads for Beginners</b><span>Coursera · Jun 2025</span></div></figure><figure class="cert-i rv" data-c="data"><img src="assets/img_21.jpg" alt="Off-Premise Sales Job Simulation" loading="lazy"><div><b>Off-Premise Sales Job Simulation</b><span>Red Bull × Forage · Nov 2026</span></div></figure><figure class="cert-i rv" data-c="dev"><img src="assets/img_22.jpg" alt="Create Your First Python Program" loading="lazy"><div><b>Create Your First Python Program</b><span>UST · Coursera · Jun 2025</span></div></figure><figure class="cert-i rv" data-c="dev"><img src="assets/img_23.jpg" alt="Design Facebook/IG Stories using Canva" loading="lazy"><div><b>Design Facebook/IG Stories using Canva</b><span>Coursera · Jun 2025</span></div></figure><figure class="cert-i rv" data-c="more"><img src="assets/img_24.jpg" alt="Animation — A Grade · Sasthrolsavam 2023" loading="lazy"><div><b>Animation — A Grade · Sasthrolsavam 2023</b><span>Cherthala Sub District · Eligible for higher level</span></div></figure><figure class="cert-i rv" data-c="more"><img src="assets/img_25.jpg" alt="Animation — A Grade · Sasthrolsavam 2024–25" loading="lazy"><div><b>Animation — A Grade · Sasthrolsavam 2024–25</b><span>Cherthala Sub District · Eligible for higher level</span></div></figure><figure class="cert-i rv" data-c="more"><img src="assets/img_26.jpg" alt="Little KITEs — A Grade" loading="lazy"><div><b>Little KITEs — A Grade</b><span>Kerala IT@School (KITE) · 2020–23</span></div></figure><figure class="cert-i rv" data-c="more"><img src="assets/img_27.jpg" alt="Industrial Visit — Srishti Campus" loading="lazy"><div><b>Industrial Visit — Srishti Campus</b><span>Srishti Innovative · Nov 2025</span></div></figure><figure class="cert-i rv" data-c="sec"><img src="assets/img_28.jpg" alt="SOC Analyst Internship (Blue Team)" loading="lazy"><div><b>SOC Analyst Internship (Blue Team)</b><span>TechBiz Security Academy · Sep 2026</span></div></figure><figure class="cert-i rv" data-c="sec"><img src="assets/img_29.jpg" alt="Certified Ethical Hacking (CEH) Internship" loading="lazy"><div><b>Certified Ethical Hacking (CEH) Internship</b><span>TechBiz Security Academy · Sep 2026</span></div></figure><figure class="cert-i rv" data-c="sec"><img src="assets/img_30.jpg" alt="Cybersecurity Analyst Job Simulation" loading="lazy"><div><b>Cybersecurity Analyst Job Simulation</b><span>TATA × Forage · Nov 2026</span></div></figure><figure class="cert-i rv" data-c="sec"><img src="assets/img_31.jpg" alt="Cyber Job Simulation" loading="lazy"><div><b>Cyber Job Simulation</b><span>Deloitte × Forage · Nov 2026</span></div></figure></div><p class="m" style="margin-top:26px">Also: UN University Net Zero 101 · Tap any certificate to zoom</p></div></section><section id="life" style="padding-top:20px"><div class="wrap"><p class="m rv">( 05 ) Beyond the code</p><h2 class="rv">Off the <u>clock</u></h2><article class="card rv"><span class="st">● Daily habit</span><h3>Duolingo</h3><p>Showing up every single day.</p><div class="stats"><div><b data-n="712">0</b><span>day streak 🔥</span></div><div><b data-n="52733">0</b><span>XP earned</span></div><div><b>Diamond</b><span>league</span></div><div><b data-n="14">0</b><span>top finishes</span></div></div><div class="tags"><span class="tag">Italian</span><span class="tag">Chess · Elo 603</span><span class="tag">Russian</span><span class="tag">+ more</span></div><div class="row"><a class="btn sm" href="https://invite.duolingo.com/profile-share/AimenSha?via=share_profile_qr" target="_blank" rel="noopener">Duolingo: be my friend ↗</a><a class="btn sm" href="https://open.spotify.com/user/31ixvenix7j6hcy5sszxx5a3gggy" target="_blank" rel="noopener">Spotify ↗</a><a class="btn sm" href="https://www.instagram.com/_aimensha" target="_blank" rel="noopener">Instagram (personal) ↗</a></div></article></div></section><section id="contact"><div class="wrap">
+  <p class="m">( 06 ) Contact</p><h2>Let’s build something fast.</h2>
+  <div class="cta"><button class="btn pri" id="copy">Copy email</button><a class="btn" href="https://github.com/AimenSha" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/aimen-sha-s" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://invite.duolingo.com/profile-share/AimenSha?via=share_profile_qr" target="_blank" rel="noopener">Duolingo ↗</a></div>
+  <p class="m" style="margin-top:70px">© 2026 Aimen Sha S</p>
+</div></section>
+
+<script src="config.js">
+// ===== CMS: loads content from Supabase (falls back to the built-in content) =====
+(function(){if(!window.SB||!SB.url||/YOUR/.test(SB.url))return;
+var E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},S=function(u){return/^(https:\/\/|assets\/|\/)/.test(u||"")?u:"#"},$=function(i){return document.getElementById(i)};
+fetch(SB.url+"/rest/v1/items?visible=eq.true&order=sort.asc,created_at.asc&select=*",{headers:SB.key.indexOf("eyJ")===0?{apikey:SB.key,Authorization:"Bearer "+SB.key}:{apikey:SB.key}}).then(function(r){return r.ok?r.json():[]}).then(function(d){
+var g=function(k){return d.filter(function(x){return x.kind===k})},a;
+if((a=g("news")).length)$("nzi").innerHTML=Array(6).join(a.map(function(x){return E(x.title)+"<i>✦</i>"}).join(""));
+if((a=g("skill")).length)$("skillsBox").innerHTML=a.map(function(x){return'<span class="chip">'+E(x.title)+'</span>'}).join("");
+if((a=g("edu")).length)$("eduBox").innerHTML=a.map(function(x){return'<li><b>'+E(x.title)+'</b><span>'+E(x.subtitle)+'</span><p>'+E(x.body)+'</p></li>'}).join("");
+if((a=g("cert")).length){$("certBox").innerHTML=a.map(function(x){return'<figure class="cert-i in" data-c="'+E(x.category||"more")+'"><img src="'+E(S(x.image_url))+'" alt="'+E(x.title)+'" loading="lazy"><div><b>'+E(x.title)+'</b><span>'+E(x.subtitle)+'</span></div></figure>'}).join("");document.querySelectorAll("#certBox img").forEach(function(i){i.onclick=function(){lb.firstChild.src=i.src;lb.classList.add("on")}})}
+g("project").forEach(function(x){var lab=x.category==="lab",t=(x.tags||"").split(",").filter(Boolean).map(function(s){return'<span class="tag">'+E(s.trim())+'</span>'}).join("");
+(lab?document.querySelector("#lab .lab"):$("cmsProj")).insertAdjacentHTML("beforeend",'<article class="card"><span class="st'+(lab?" g":"")+'">'+E(x.subtitle||(lab?"In the lab":"Live"))+'</span><h3>'+E(x.title)+'</h3><p>'+E(x.body)+'</p><div class="tags">'+t+'</div>'+(x.url?'<a class="btn sm" href="'+E(S(x.url))+'" target="_blank" rel="noopener">Open ↗</a>':"")+'</article>')});
+var r=g("setting").filter(function(x){return x.title==="resume"})[0];if(r&&r.url){var b=$("resumeBtn");b.href=S(r.url);b.hidden=false}
+}).catch(function(){})})();
+</script>
+<script>
+var EMAIL="aimensha007@gmail.com";
+// name letters
+var nm=document.getElementById("name");["AIMEN","SHA S"].forEach(function(w,i){var d=document.createElement("span");d.className="l"+(i+1);d.style.display="block";w.split("").forEach(function(c){var s=document.createElement("span");s.textContent=c===" "?"\u00a0":c;d.appendChild(s)});nm.appendChild(d)});
+// marquee
+var t=["Node.js","Express","JavaScript","Python","PostgreSQL","Supabase","C++","HTML5","CSS3","Git"],h="";for(var k=0;k<4;k++)t.forEach(function(x){h+=x+"<em>✦</em>"});document.getElementById("mq").innerHTML=h;
+// theme
+var th=document.getElementById("th");th.onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+// progress
+addEventListener("scroll",function(){var e=document.documentElement;document.getElementById("bar").style.width=(scrollY/(e.scrollHeight-innerHeight)*100)+"%"},{passive:true});
+// reveal
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.1});document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});
+// tabs
+document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tab,.pane").forEach(function(n){n.classList.remove("on")});b.classList.add("on");document.getElementById(b.dataset.t).classList.add("on")}});
+// tilt
+document.querySelectorAll(".tilt").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform="perspective(900px) rotateY("+x*5+"deg) rotateX("+-y*5+"deg) translateY(-3px)"});c.addEventListener("pointerleave",function(){c.style.transform=""})});
+// cursor
+var cu=document.getElementById("cur");addEventListener("pointermove",function(e){cu.style.transform="translate("+(e.clientX-9)+"px,"+(e.clientY-9)+"px)"});
+document.querySelectorAll("a,button,.chip").forEach(function(n){n.addEventListener("pointerenter",function(){cu.classList.add("big")});n.addEventListener("pointerleave",function(){cu.classList.remove("big")})});
+// previews
+document.querySelectorAll(".tgl").forEach(function(b){b.onclick=function(){var p=document.getElementById(b.dataset.p),o=p.classList.toggle("open"),f=p.querySelector("iframe");b.classList.toggle("on",o);b.textContent=o?"■ Close preview":"▶ Live preview"}});
+document.querySelectorAll(".vp").forEach(function(b){b.onclick=function(){document.querySelectorAll(".vp").forEach(function(x){x.classList.toggle("on",x===b)});document.getElementById("stg").classList.toggle("mob",b.dataset.v==="m")}});
+// whatsapp demo
+var chat=document.getElementById("chat"),qr=document.querySelector(".qr"),td=new Date().toISOString().slice(0,10),tm=new Date(Date.now()+864e5).toISOString().slice(0,10),st={car:11,bike:5,v:"",d:"",t:""},MENU=["Book a Class","My Bookings","Fee Status","Live Location"];
+function add(x,k){var d=document.createElement("div");d.className="msg "+k;d.textContent=x;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function setQR(a){qr.innerHTML="";a.forEach(function(l){var b=document.createElement("button");b.textContent=l;b.onclick=function(){go(l)};qr.appendChild(b)})}
+function say(x,q){var ty=document.createElement("div");ty.className="msg bot typing";ty.innerHTML="<i></i><i></i><i></i>";chat.appendChild(ty);chat.scrollTop=chat.scrollHeight;setTimeout(function(){ty.remove();add(x,"bot");setQR(q||MENU)},800)}
+function go(l){add(l,"me");setQR([]);
+if(l==="Book a Class")say("Step 1: Choose Vehicle\nSelect your training vehicle/track:",["Car (H)","Bike"]);
+else if(l==="Car (H)"||l==="Bike"){st.v=l;say("Step 2: Choose Session\nPick Today or Tomorrow and session time:",["Today · Evening","Tomorrow · Afternoon"])}
+else if(/^(Today|Tomorrow)/.test(l)){st.d=l.indexOf("Today")===0?td:tm;say("Step 3: Pick 30-Min Slot\nAvailable slots on "+st.d+":",["04:00 PM - 04:30 PM","04:30 PM - 05:00 PM"])}
+else if(/PM -/.test(l)){st.t=l;st[st.v==="Bike"?"bike":"car"]--;say("✅ Booking Confirmed!\n\nVehicle: "+st.v+"\nDate: "+st.d+"\nTime: "+l)}
+else if(l==="My Bookings")say(st.v?"📋 Your Upcoming Classes:\n\n• "+st.v+"\n"+st.d+" • "+st.t:"📋 No upcoming classes yet — tap Book a Class!");
+else if(l==="Fee Status")say("💰 Your Fee Status\n\nPackage: COMBO\nTotal Fee: ₹11000\nPaid: ₹0\nPending Balance: ₹11000\n\nClasses Left: "+st.car+" Car, "+st.bike+" Bike");
+else say("📍 Your tutor is 6 min away (demo). Live location shared — tap to track.")}
+add("Hi there! 👋\n\nRemaining Classes:\n🚗 Car: 11\n🏍 Bike: 5\n\nChoose an option:","bot");setQR(MENU);
+// copy
+var cp=document.getElementById("copy");cp.onclick=function(){function ok(){cp.textContent="Copied ✓";setTimeout(function(){cp.textContent="Copy email"},1800)}try{navigator.clipboard.writeText(EMAIL).then(ok,function(){location.href="mailto:"+EMAIL})}catch(e){location.href="mailto:"+EMAIL}};
+
+// bubbles
+var BL=["Node.js","JS","SQL","AI","HTML","CSS","Git","Python","C++","Express","API","</>"],bx=document.getElementById("bubbles"),pc=document.getElementById("pc"),pops=0,MS={10:"10 popped — nice reflexes 😎",25:"25! you really like bubbles 🫧",50:"50?! okay, let’s work together → contact"};
+function zones(){var b=bx.getBoundingClientRect(),z=[],P=26;function a(r){z.push([r.left-b.left-P,r.top-b.top-P,r.right-b.left+P,r.bottom-b.top+P])}
+document.querySelectorAll("#hero .pill,#hero .roles b,#hero .cta .btn,#pc").forEach(function(e){a(e.getBoundingClientRect())});
+document.querySelectorAll("#name .l1,#name .l2").forEach(function(e){var g=document.createRange();g.selectNodeContents(e);a(g.getBoundingClientRect())});return z}
+function bub(){var m=innerWidth<640,s=((m?44:54)+Math.random()*(m?24:50))|0,b=bx.getBoundingClientRect(),Z=zones(),ex=[].slice.call(bx.querySelectorAll(".bb")),x,y,ok=false;
+for(var t=0;t<50&&!ok;t++){x=Math.random()*(b.width-s);y=Math.random()*(b.height-s);ok=!Z.some(function(r){return x+s>r[0]&&x<r[2]&&y+s>r[1]&&y<r[3]})&&!ex.some(function(e){return Math.abs(e.offsetLeft-x)<s+10&&Math.abs(e.offsetTop-y)<s+10})}
+if(!ok){setTimeout(bub,1500);return}
+var d=document.createElement("button");d.className="bb bc"+(Math.random()*4|0);d.textContent=BL[Math.random()*BL.length|0];d.setAttribute("aria-label","Pop bubble");
+d.style.cssText="width:"+s+"px;height:"+s+"px;left:"+x+"px;top:"+y+"px;font-size:"+(s/5.2)+"px;--d:"+(3+Math.random()*3)+"s;--dx:"+((Math.random()-.5)*40)+"px;--dy:"+((Math.random()-.5)*50)+"px";d.onclick=function(){pop(d)};bx.appendChild(d)}
+function pop(d){var r=d.getBoundingClientRect(),b=bx.getBoundingClientRect(),x=r.left-b.left+r.width/2,y=r.top-b.top+r.height/2,C=["#FF4A1C","#C6F432","#fff","#111"];
+for(var i=0;i<14;i++){(function(i){var p=document.createElement("i");p.className="pt";p.style.left=x+"px";p.style.top=y+"px";p.style.background=C[i%4];bx.appendChild(p);var a=Math.PI*2*i/14,k=50+Math.random()*60;
+p.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(calc(-50% + "+Math.cos(a)*k+"px),calc(-50% + "+Math.sin(a)*k+"px)) scale(.2)",opacity:0}],{duration:650,easing:"cubic-bezier(.2,.8,.3,1)"}).onfinish=function(){p.remove()}})(i)}
+var g=document.createElement("i");g.className="rg";g.style.cssText="left:"+(x-r.width/2)+"px;top:"+(y-r.height/2)+"px;width:"+r.width+"px;height:"+r.height+"px";bx.appendChild(g);g.animate([{transform:"scale(1)",opacity:1},{transform:"scale(1.7)",opacity:0}],{duration:400}).onfinish=function(){g.remove()};
+d.remove();if(window.popSfx)popSfx();pops++;pc.textContent=MS[pops]||"🫧 "+pops+" popped";setTimeout(bub,1500)}
+for(var bi=0;bi<(innerWidth<640?6:9);bi++)bub();
+// cert filter + lightbox
+document.querySelectorAll(".fl").forEach(function(b){b.onclick=function(){document.querySelectorAll(".fl").forEach(function(x){x.classList.toggle("on",x===b)});document.querySelectorAll(".cert-i").forEach(function(c){c.style.display=(b.dataset.f==="all"||c.dataset.c===b.dataset.f)?"":"none"})}});
+var lb=document.createElement("div");lb.id="lb";lb.innerHTML="<img alt=''>";document.body.appendChild(lb);
+document.querySelectorAll(".cert-i img,.shots img").forEach(function(i){i.onclick=function(){lb.firstChild.src=i.src;lb.classList.add("on")}});
+lb.onclick=function(){lb.classList.remove("on")};addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")});
+var io2=new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting)return;io2.unobserve(x.target);var n=+x.target.dataset.n,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1400);x.target.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.6});
+document.querySelectorAll("[data-n]").forEach(function(n){io2.observe(n)});
+
+// ===== EDIT YOUR NEWS HERE =====
+var NEWS=["DriveFlow WhatsApp bot is live — book classes and check fees right inside WhatsApp"];
+document.getElementById("nzi").innerHTML=Array(6).join(NEWS.map(function(s){return s+"<i>✦</i>"}).join(""));
+document.querySelectorAll(".ph").forEach(function(i){var s=document.querySelector(i.dataset.from);if(s)i.src=s.src});
+document.querySelectorAll(".live").forEach(function(b){b.onclick=function(){var p=b.closest(".pv"),f=p.querySelector("iframe");f.src=f.dataset.src;f.hidden=false;p.querySelector(".ph").style.display="none";b.textContent="Loading live site…"}});
+(function(){var c=document.getElementById("scr"),x=c.getContext("2d"),W=280,dn=false,n=0,done=false;c.width=c.height=W;
+x.fillStyle="#C6F432";x.fillRect(0,0,W,W);x.strokeStyle="#111";x.lineWidth=2;for(var i=-W;i<W*2;i+=22){x.beginPath();x.moveTo(i,0);x.lineTo(i+W,W);x.stroke()}
+x.fillStyle="#FF4A1C";x.fillRect(30,110,220,60);x.strokeRect(30,110,220,60);x.fillStyle="#111";x.font="800 22px sans-serif";x.textAlign="center";x.fillText("SCRATCH ME ✨",140,148);
+function chk(){var d=x.getImageData(0,0,W,W).data,k=0,t=0;for(var i=3;i<d.length;i+=64){t++;if(d[i]===0)k++}if(k/t>.45&&!done){done=true;c.style.opacity=0;setTimeout(function(){c.remove()},700);document.getElementById("scm").textContent="That’s me 👋 Aimen Sha S"}}
+function sc(e){var r=c.getBoundingClientRect();x.globalCompositeOperation="destination-out";x.beginPath();x.arc((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.height,24,0,7);x.fill();if(++n%8===0)chk()}
+c.onpointerdown=function(e){dn=true;c.setPointerCapture(e.pointerId);sc(e)};c.onpointermove=function(e){if(dn)sc(e)};c.onpointerup=function(){dn=false}})();
+(function(){var w=document.getElementById("bc"),r=document.getElementById("bci"),a=0,t=0,dn=false,lx=0,mv=0;
+(function L(){if(!dn)a+=(t-a)*.12;var q=a+Math.sin(Date.now()/800)*4,n=Date.now();r.style.transform="translateY("+Math.sin(n/1100)*4+"px) rotateY("+q+"deg) rotateX("+Math.sin(n/1300)*2+"deg)";r.style.setProperty("--gp",(50+Math.sin(q*Math.PI/180)*90)+"%");requestAnimationFrame(L)})();
+w.onpointerdown=function(e){dn=true;lx=e.clientX;mv=0;w.setPointerCapture(e.pointerId)};
+w.onpointermove=function(e){if(!dn)return;var d=e.clientX-lx;lx=e.clientX;mv+=Math.abs(d);a+=d*.6};
+w.onpointerup=function(){dn=false;t=(mv<6?Math.round(a/180)+1:Math.round(a/180))*180}})();
+var MUSIC_URL="",A,AC,on=false,snd=document.getElementById("snd");// MUSIC_URL: your royalty-free file once hosted, e.g. "music.mp3"
+function mk(){var sr=22050,bt=60/84,N=Math.floor(sr*bt*32),d=new Float32Array(N),R=function(n){return 440*Math.pow(2,(n-69)/12)},C=[[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,64]],AP=[0,1,2,3,2,1,2,3];
+function nt(t,f,du,v,k){var s=Math.floor(t*sr),L=Math.floor(du*sr);for(var i=0;i<L;i++){var x=i/sr,e=Math.min(1,x*80)*Math.exp(-x*3.5/du),p=6.2832*f*x;d[(s+i)%N]+=(Math.sin(p)+(k?.5*Math.sin(2*p)*Math.exp(-x*7):0))*e*v}}
+function ns(t,du,v){var s=Math.floor(t*sr),L=Math.floor(du*sr);for(var i=0;i<L;i++)d[(s+i)%N]+=(Math.random()-.5)*Math.exp(-i/L*6)*v}
+function kk(t){var s=Math.floor(t*sr),L=Math.floor(.22*sr);for(var i=0;i<L;i++){var x=i/sr;d[(s+i)%N]+=Math.sin(6.2832*(45*x+3*(1-Math.exp(-30*x))))*Math.exp(-x*14)*.5}}
+for(var b=0;b<8;b++){var c=C[b%4],T=b*4*bt;c.forEach(function(m,j){nt(T+j*.03,R(m),3.2,.07,1)});
+for(var i=0;i<8;i++){var sw=i%2?.07*bt:0;nt(T+i*bt/2+sw,R(c[AP[i]]+12),.55,.06,1);ns(T+i*bt/2+sw,.04,.05)}
+nt(T,R(c[0]-24),1.1,.16,0);nt(T+2.5*bt,R(c[0]-24),.8,.12,0);kk(T);kk(T+2*bt);ns(T+bt,.14,.16);ns(T+3*bt,.14,.16)}
+var y=0,m=0;for(var i=0;i<N;i++){if(Math.random()<.0008)d[i]+=(Math.random()-.5)*.05;y+=.3*(d[i]-y);d[i]=y;if(Math.abs(y)>m)m=Math.abs(y)}for(i=0;i<N;i++)d[i]*=.85/m;return{d:d,sr:sr}}
+function wav(o){var d=o.d,n=d.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=function(p,s){for(var i=0;i<s.length;i++)v.setUint8(p+i,s.charCodeAt(i))};w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,o.sr,true);v.setUint32(28,o.sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);for(var i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);return new Blob([b],{type:"audio/wav"})}
+function ctx(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();return AC}
+function fb(o){var c=ctx(),b=c.createBuffer(1,o.d.length,o.sr);b.getChannelData(0).set(o.d);var s=c.createBufferSource();s.buffer=b;s.loop=true;s.connect(c.destination);s.start();A={pause:function(){s.stop()}}}
+snd.onclick=function(){on=!on;snd.classList.toggle("on",on);snd.textContent=on?"🔊 Music":"🔇 Music";if(!on){if(A)A.pause();return}if(A&&A.play){A.play();return}
+var o=MUSIC_URL?null:mk();A=new Audio(MUSIC_URL||URL.createObjectURL(wav(o)));A.loop=true;A.volume=.85;var pr=A.play();if(pr&&pr.catch)pr.catch(function(){if(o)fb(o);else{on=false;snd.textContent="⚠ blocked"}});setTimeout(function(){if(on&&A.currentTime!==undefined&&A.currentTime<.2&&!(AC&&AC.state==="running"))snd.textContent="⚠ no sound? check mute switch"},1800)};
+window.popSfx=function(){if(!on)return;var c=ctx(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(500+Math.random()*300,t);o.frequency.exponentialRampToValueAtTime(1400,t+.08);g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.15)};
+</script>
+</body>
+</html>

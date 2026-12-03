@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Portfolio admin</title>
+<style>:root{--bg:#F3EFE4;--fg:#111;--ac:#FF4A1C;--li:#C6F432}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}[hidden]{display:none!important}.w{max-width:760px;margin:0 auto;padding:18px}
+input,select,textarea,button{font:inherit;padding:10px 12px;border:2px solid var(--fg);border-radius:12px;background:#fff;color:var(--fg);width:100%;margin:4px 0}button{width:auto;cursor:pointer;font-weight:600;box-shadow:3px 3px 0 var(--fg)}button.on,button.p{background:var(--li)}
+header{display:flex;justify-content:space-between;align-items:center}#tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.row{display:flex;gap:8px;align-items:center;padding:10px;border:2px solid var(--fg);border-radius:12px;margin:8px 0;background:#fff}.row span{flex:1;overflow:hidden}.row.off{opacity:.5}small{color:#666}.row button{padding:6px 10px;box-shadow:none}label{font-size:13px;font-weight:600}form{border:2px solid var(--fg);border-radius:16px;padding:14px;background:#fff;margin-top:20px}</style></head><body><div class="w">
+<div id="login"><h1>Portfolio admin</h1><input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button id="go" class="p">Sign in</button><p id="msg"></p></div>
+<div id="app" hidden><header><h2>Portfolio admin</h2><span><button id="undo" disabled>↶ Undo</button> <button id="redo" disabled>↷ Redo</button> <button id="out">Sign out</button></span></header><div id="tabs"></div><div id="list"></div>
+<form id="f"><b>Add / edit</b><label>Title *<input id="title" required></label><label>Subtitle / details<input id="subtitle"></label><label>Description<textarea id="body" rows="3"></textarea></label><label>Link (https://…)<input id="url"></label><label>Tags (comma separated)<input id="tags"></label><label>Category<select id="cat"></select></label><label>Order (small number first)<input id="sort" type="number" value="100"></label><label><input id="vis" type="checkbox" checked style="width:auto"> Visible on the site</label><label>Image / file (certificates: image · Résumé: PDF)<input id="file" type="file"></label><button class="p" type="submit">Save</button> <button type="button" id="new">Clear form</button><p id="m2"></p></form></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script>
+var K={cert:"Certificates",skill:"Skills",news:"News bar",edu:"Education",project:"Projects",setting:"Résumé"},CATS={cert:["cloud","data","dev","sec","more"],project:["shipped","lab"]},kind="cert",cur=null,rows=[],$=function(i){return document.getElementById(i)};
+if(/YOUR/.test(SB.url)){$("msg").textContent="Edit config.js first (Supabase URL + anon key)."}
+var sb=supabase.createClient(SB.url,SB.key);
+function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function msg(t){$("m2").textContent=t}
+function show(v){$("login").hidden=v;$("app").hidden=!v;if(v){tabs();load();sync()}}
+sb.auth.getSession().then(function(r){show(!!r.data.session)});
+$("go").onclick=function(){sb.auth.signInWithPassword({email:$("em").value,password:$("pw").value}).then(function(r){if(r.error)$("msg").textContent=r.error.message;else show(true)})};
+$("out").onclick=function(){sb.auth.signOut().then(function(){show(false)})};
+function tabs(){$("tabs").innerHTML=Object.keys(K).map(function(k){return'<button data-k="'+k+'" class="'+(k===kind?"on":"")+'">'+K[k]+'</button>'}).join("");[].forEach.call($("tabs").children,function(b){b.onclick=function(){kind=b.dataset.k;tabs();load()}})}
+function clr(){cur=null;$("f").reset();$("cat").innerHTML=(CATS[kind]||[""]).map(function(c){return"<option>"+c+"</option>"}).join("");if(kind==="setting")$("title").value="resume"}
+$("new").onclick=clr;
+function load(){clr();sb.from("items").select("*").eq("kind",kind).order("sort").order("created_at").then(function(r){rows=r.data||[];$("list").innerHTML=rows.map(function(x,i){return'<div class="row'+(x.visible?"":" off")+'"><span>'+E(x.title)+' <small>'+E(x.subtitle||x.url||"")+'</small></span><button data-a="e" data-i="'+i+'">Edit</button><button data-a="v" data-i="'+i+'">'+(x.visible?"Hide":"Show")+'</button><button data-a="d" data-i="'+i+'">Delete</button></div>'}).join("")||"<p>Nothing yet. Add one below.</p>"})}
+$("list").onclick=function(e){var b=e.target,i=b.dataset.i;if(i==null)return;var x=rows[i];
+if(b.dataset.a==="e"){cur=x;["title","subtitle","body","url","tags","sort"].forEach(function(k){$(k).value=x[k]==null?"":x[k]});$("cat").value=x.category||"";$("vis").checked=x.visible;$("f").scrollIntoView()}
+else if(b.dataset.a==="v"){var ov=x.visible;act(function(){return sb.from("items").update({visible:!ov}).eq("id",x.id)},function(){return sb.from("items").update({visible:ov}).eq("id",x.id)})}
+else if(confirm("Delete "+x.title+"?")){var row=Object.assign({},x);act(function(){return sb.from("items").delete().eq("id",row.id)},function(){return sb.from("items").insert(row)})}};
+$("f").onsubmit=async function(e){e.preventDefault();var o={kind:kind,title:$("title").value.trim(),subtitle:$("subtitle").value,body:$("body").value,url:$("url").value,tags:$("tags").value,category:$("cat").value,sort:+$("sort").value||100,visible:$("vis").checked},fl=$("file").files[0];if(cur)o.image_url=cur.image_url;
+if(fl){var p=kind+"/"+Date.now()+"-"+fl.name.replace(/[^\w.\-]/g,"_"),u=await sb.storage.from("media").upload(p,fl,{upsert:true});if(u.error)return msg(u.error.message);var pu=sb.storage.from("media").getPublicUrl(p).data.publicUrl;if(kind==="setting")o.url=pu;else o.image_url=pu}
+if(cur){var old=Object.assign({},cur),id=cur.id;act(function(){return sb.from("items").update(o).eq("id",id)},function(){return sb.from("items").update({title:old.title,subtitle:old.subtitle,body:old.body,url:old.url,tags:old.tags,category:old.category,sort:old.sort,visible:old.visible,image_url:old.image_url}).eq("id",id)})}
+else{o.id=crypto.randomUUID();act(function(){return sb.from("items").insert(o)},function(){return sb.from("items").delete().eq("id",o.id)})}};
+var H=[],hp=0;
+function sync(){$("undo").disabled=!hp;$("redo").disabled=hp>=H.length}
+function act(r,u){Promise.resolve(r()).then(function(res){if(res&&res.error)return msg(res.error.message);H.length=hp;H.push({r:r,u:u});hp++;sync();load();msg("Saved ✓ (you can undo)")})}
+$("undo").onclick=function(){if(hp>0)Promise.resolve(H[--hp].u()).then(function(){sync();load();msg("Undone")})};
+$("redo").onclick=function(){if(hp<H.length)Promise.resolve(H[hp++].r()).then(function(){sync();load();msg("Redone")})};
+addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="z"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$(e.shiftKey?"redo":"undo").click()}});
+</script></body></html>
