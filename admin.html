@@ -46,7 +46,7 @@ $("out").onclick=function(){sb.auth.signOut().then(function(){show(false)})};
 $("view").onclick=function(){window.open("/","_blank")};
 function tabs(){$("tabs").innerHTML=Object.keys(T).map(function(k){return'<button data-k="'+k+'" class="'+(k===kind?"on":"")+'">'+T[k].i+" "+T[k].n+'</button>'}).join("")}
 $("tabs").onclick=function(e){var k=e.target.dataset.k;if(k){kind=k;tabs();load()}};
-function load(){var q=sb.from("items").select("*");q=T[kind].form?q.eq("kind","setting").eq("title","site"):q.eq("kind",kind);q.order("sort").order("created_at").then(function(r){rows=r.data||[];render()})}
+function load(){var q=sb.from("items").select("*");q=T[kind].form?q.eq("kind","setting").eq("title","site"):q.eq("kind",kind);q.order("sort").order("created_at").then(function(r){if(r.error){$("list").innerHTML='<div class="box">⚠ Could not load this section: '+E(r.error.message)+"<br>Tap Sign out, sign in again, and try once more. If it stays, send me this message.</div>";return}rows=r.data||[];render()})}
 function fields(t,row){return t.f.map(function(d,n){var k=d[0],L=d[1],ty=d[2],v=row?gv(row,k):"",h;
 if(ty==="sel")h='<select id="f'+n+'">'+Object.keys(d[3]).map(function(c){return'<option value="'+E(c)+'"'+(String(v==null?"":v)===c?" selected":"")+'>'+E(d[3][c])+'</option>'}).join("")+'</select>';
 else if(ty==="img"||ty==="pdf")h=(v&&ty==="img"?'<img src="'+E(S(v))+'" alt="" style="max-height:80px;display:block;margin:6px 0;border-radius:8px">':(v?'<small class="h">A file is uploaded. Choose another to replace it.</small>':""))+'<input id="f'+n+'" type="file" accept="'+(ty==="pdf"?"application/pdf":"image/*")+'">';
