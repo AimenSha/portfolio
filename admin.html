@@ -13,28 +13,32 @@ button{border:2px solid var(--fg);border-radius:12px;background:#fff;padding:9px
 .badge{display:inline-block;background:#ffe27a;border:2px solid var(--fg);border-radius:99px;padding:0 8px;font-size:12px;margin-left:6px;font-weight:600}
 #form{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;justify-content:center;overflow:auto;padding:16px;z-index:50}
 #f{background:var(--bg);border:2px solid var(--fg);border-radius:18px;padding:18px;width:100%;max-width:560px;margin:auto}
-label{display:block;margin-top:14px;font-weight:700}small.h{display:block;font-weight:400;color:var(--mut)}
+label,.lbl{display:block;margin-top:14px;font-weight:700}small.h{display:block;font-weight:400;color:var(--mut)}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--fg);color:#fff;padding:12px 18px;border-radius:20px;z-index:99;max-width:90%;text-align:center}
 </style></head><body><div class="w">
 <div id="login"><h1>Portfolio admin</h1><p>Sign in to manage your website.</p><input id="em" type="email" placeholder="Email" autocomplete="username"><br><br><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><br><br><button id="go" class="pri">Sign in</button><p id="msg"></p></div>
 <div id="app" hidden>
 <div class="top"><h1>Portfolio admin</h1><div><button id="undo" disabled>↶ Undo</button><button id="redo" disabled>↷ Redo</button><button id="view">👁 View site</button><button id="out">Sign out</button></div></div>
-<div class="box">👋 <b>How this works:</b> pick a section below. You see what is on your website right now. Tap <b>＋ Add new</b> to add something, or <b>Edit / Hide / Delete</b> on any item. Changes go live straight away. Made a mistake? Tap <b>↶ Undo</b>.</div>
+<div class="box">👋 <b>How this works:</b> pick a section. Every part of your website can be changed here: texts, links, photos, projects, certificates, Duolingo stats. Tap <b>Edit</b> on an item or <b>＋ Add new</b>. Changes go live straight away. Made a mistake? Tap <b>↶ Undo</b>.</div>
 <div class="tabs" id="tabs"></div><div class="box" id="help"></div><button class="pri" id="add">＋ Add new</button><div id="list"></div></div></div>
 <div id="form" hidden><form id="f"></form></div><div id="toast" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script>
-var T={cert:{i:"🎓",n:"Certificates",h:"Your certificates in the Credentials gallery. Each one needs a photo of the certificate.",f:["title","subtitle","cat","img"],L:{title:"Certificate name",subtitle:"Who gave it, and when",img:"Photo of the certificate",cat:"Group"},P:{title:"e.g. AWS Cloud Practitioner",subtitle:"e.g. Coursera · Jun 2025"},C:{cloud:"Cloud & AI",data:"Data & Business",dev:"Dev & Design",sec:"Security",more:"Awards & Events"}},
-skill:{i:"🛠",n:"Skills",h:"The skill chips in your tech stack.",f:["title"],L:{title:"Skill name"},P:{title:"e.g. React"}},
-news:{i:"📢",n:"News bar",h:"Messages that scroll in the bar at the very top of your site. Add what is new!",f:["title"],L:{title:"Message"},P:{title:"e.g. New certificate added: Google Cloud"}},
-edu:{i:"🏫",n:"Education",h:"Your academics timeline.",f:["title","subtitle","body"],L:{title:"School / course",subtitle:"Years",body:"Details"},P:{title:"e.g. BCA + BBA minor",subtitle:"e.g. 2025 – 2029",body:"e.g. SGPA 8.90"}},
-project:{i:"🚀",n:"Projects",h:"New projects you add appear after your main project cards. (DriveFlow and MGCP are special cards built into the code.)",f:["title","subtitle","body","tags","url","cat","img"],L:{title:"Project name",subtitle:"Status label",body:"What does it do?",tags:"Technologies (separate with commas)",url:"Project link",cat:"Where to show it",img:"Screenshot (optional)"},P:{title:"e.g. Weather App",subtitle:"e.g. Live",tags:"e.g. React, Node.js",url:"https://..."},C:{shipped:"Finished (Shipped tab)",lab:"Work in progress (In the lab tab)"}},
-setting:{i:"📄",n:"Résumé",h:"Upload your résumé as a PDF. A Résumé button then appears at the top of your site.",f:["img"],L:{img:"Your résumé (PDF file)"},P:{}}};
-var kind="cert",cur=null,rows=[],H=[],hp=0,tt,$=function(i){return document.getElementById(i)};
+var CAT={cloud:"Cloud & AI",data:"Data & Business",dev:"Dev & Design",sec:"Security",more:"Awards & Events"};
+var T={
+site:{i:"📌",n:"Site info",form:1,h:"Texts, links, your photo and résumé that appear across the site.",f:[["x.avail","Availability text"],["x.hero_roles","Role pills at the top (separate with commas)"],["x.about","About me (leave a blank line between paragraphs)","area"],["x.about_tags","About tags (separate with commas)"],["x.photo","Scratch-card photo","img"],["x.email","Contact email"],["x.l_github","GitHub link"],["x.l_linkedin","LinkedIn link"],["x.l_instagram","Instagram link"],["x.l_duolingo","Duolingo link"],["x.l_spotify","Spotify link"],["x.resume","Résumé (PDF)","pdf"]]},
+duo:{i:"🔥",n:"Duolingo",form:1,h:"Update your streak and stats here. It takes 10 seconds.",f:[["x.duo_streak","Day streak (number)"],["x.duo_xp","Total XP (number)"],["x.duo_league","League (e.g. Diamond)"],["x.duo_top","Top finishes (number)"],["x.duo_courses","Courses (separate with commas)"]]},
+project:{i:"🚀",n:"Projects",h:"All your projects, including DriveFlow and MGCP. Edit any of them, add more screenshots, or add new projects.",f:[["title","Project name"],["subtitle","Status label (e.g. ● Live)"],["body","What does it do?","area"],["tags","Technologies (separate with commas)"],["url","Live link"],["x.source","Source code link"],["x.embed","Live preview link (optional)"],["x.note","Private note, e.g. Admin is PIN-protected (optional)"],["category","Where to show it","sel",{shipped:"Finished (Shipped tab)",lab:"Work in progress (In the lab tab)"}],["x.demo","Special demo","sel",{"":"None",whatsapp:"WhatsApp chat simulator"}],["x.wide","Screenshot shape","sel",{"":"Phone (tall)","1":"Desktop (wide)"}],["gallery","Screenshots","gal"]]},
+cert:{i:"🎓",n:"Certificates",h:"Your certificates in the Credentials gallery. Each needs a photo.",f:[["title","Certificate name"],["subtitle","Who gave it, and when"],["category","Group","sel",CAT],["image_url","Photo of the certificate","img"]]},
+skill:{i:"🛠",n:"Skills",h:"The skill chips in your tech stack.",f:[["title","Skill name"]]},
+news:{i:"📢",n:"News bar",h:"Messages that scroll in the bar at the very top. Add what is new!",f:[["title","Message"]]},
+edu:{i:"🏫",n:"Education",h:"Your academics timeline.",f:[["title","School / course"],["subtitle","Years"],["body","Details","area"]]}};
+var kind="project",cur=null,rows=[],G=[],H=[],hp=0,tt,$=function(i){return document.getElementById(i)};
 if(/YOUR/.test(SB.url)){$("msg").textContent="Edit config.js first (Supabase URL + key)."}
 var sb=supabase.createClient(SB.url,SB.key);
 function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function S(u){return/^(https:\/\/|assets\/|\/)/.test(u||"")?u:""}
 function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},4500)}
+function gv(r,k){return k.indexOf("x.")===0?(r.extra||{})[k.slice(2)]:r[k]}
 function show(v){$("login").hidden=v;$("app").hidden=!v;if(v){tabs();load();sync()}}
 sb.auth.getSession().then(function(r){show(!!r.data.session)});
 $("go").onclick=function(){sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}).then(function(r){if(r.error)$("msg").textContent=/credentials/i.test(r.error.message)?"Wrong email or password.":r.error.message;else show(true)})};
@@ -42,11 +46,18 @@ $("out").onclick=function(){sb.auth.signOut().then(function(){show(false)})};
 $("view").onclick=function(){window.open("/","_blank")};
 function tabs(){$("tabs").innerHTML=Object.keys(T).map(function(k){return'<button data-k="'+k+'" class="'+(k===kind?"on":"")+'">'+T[k].i+" "+T[k].n+'</button>'}).join("")}
 $("tabs").onclick=function(e){var k=e.target.dataset.k;if(k){kind=k;tabs();load()}};
-function load(){sb.from("items").select("*").eq("kind",kind).order("sort").order("created_at").then(function(r){rows=r.data||[];render()})}
-function render(){var t=T[kind];$("help").innerHTML="<b>"+t.i+" "+t.n+"</b> · "+rows.length+" item"+(rows.length===1?"":"s")+"<br>"+E(t.h);
-$("add").textContent=kind==="setting"?(rows[0]?"✏️ Replace résumé":"＋ Upload résumé"):"＋ Add new";
-$("list").innerHTML=rows.map(function(x,i){var im=(kind==="cert"||kind==="project")&&S(x.image_url)?'<img src="'+E(S(x.image_url))+'" alt="">':"";
-return'<div class="item'+(x.visible?"":" off")+'">'+im+'<div class="t"><b>'+E(x.title)+(x.visible?"":'<span class="badge">Hidden</span>')+(x.category&&t.C?'<span class="badge">'+E(t.C[x.category]||x.category)+'</span>':"")+'</b><small>'+E(x.subtitle||x.url||"")+'</small><div class="acts"><button data-a="e" data-i="'+i+'">Edit</button><button data-a="v" data-i="'+i+'">'+(x.visible?"Hide":"Show")+'</button><button data-a="u" data-i="'+i+'"'+(i?"":" disabled")+'>↑</button><button data-a="n" data-i="'+i+'"'+(i<rows.length-1?"":" disabled")+'>↓</button><button class="red" data-a="x" data-i="'+i+'">Delete</button></div></div></div>'}).join("")||'<div class="box">Nothing here yet. Tap <b>＋ Add new</b> above.</div>'}
+function load(){var q=sb.from("items").select("*");q=T[kind].form?q.eq("kind","setting").eq("title","site"):q.eq("kind",kind);q.order("sort").order("created_at").then(function(r){rows=r.data||[];render()})}
+function fields(t,row){return t.f.map(function(d,n){var k=d[0],L=d[1],ty=d[2],v=row?gv(row,k):"",h;
+if(ty==="sel")h='<select id="f'+n+'">'+Object.keys(d[3]).map(function(c){return'<option value="'+E(c)+'"'+(String(v==null?"":v)===c?" selected":"")+'>'+E(d[3][c])+'</option>'}).join("")+'</select>';
+else if(ty==="img"||ty==="pdf")h=(v&&ty==="img"?'<img src="'+E(S(v))+'" alt="" style="max-height:80px;display:block;margin:6px 0;border-radius:8px">':(v?'<small class="h">A file is uploaded. Choose another to replace it.</small>':""))+'<input id="f'+n+'" type="file" accept="'+(ty==="pdf"?"application/pdf":"image/*")+'">';
+else if(ty==="area")h='<textarea id="f'+n+'" rows="'+(k==="x.about"?9:3)+'">'+E(v)+'</textarea>';
+else if(ty==="gal")return'<div class="lbl">'+L+'<div id="gal"></div><input id="gadd" type="file" accept="image/*" multiple><small class="h">Tap to add more screenshots. Add as many as you like, then tap Save.</small></div>';
+else h='<input id="f'+n+'" value="'+E(v)+'">';
+return'<label>'+L+h+'</label>'}).join("")}
+function render(){var t=T[kind];$("help").innerHTML="<b>"+t.i+" "+t.n+"</b><br>"+E(t.h);$("add").hidden=!!t.form;
+if(t.form){$("list").innerHTML='<div class="box"><form id="sf">'+fields(t,rows[0])+'<button class="pri" type="submit" style="margin-top:20px">Save changes</button></form></div>';$("sf").onsubmit=saveSite;return}
+$("list").innerHTML=rows.map(function(x,i){var th=S(x.image_url)||S(((x.extra||{}).gallery||[]).length?x.extra.gallery[0].src:""),im=(kind==="cert"||kind==="project")&&th?'<img src="'+E(th)+'" alt="">':"";
+return'<div class="item'+(x.visible?"":" off")+'">'+im+'<div class="t"><b>'+E(x.title)+(x.visible?"":'<span class="badge">Hidden</span>')+(x.category&&T[kind].f.some(function(d){return d[0]==="category"&&d[3]&&d[3][x.category]})?'<span class="badge">'+E(x.category)+'</span>':"")+'</b><small>'+E(x.subtitle||x.url||"")+'</small><div class="acts"><button data-a="e" data-i="'+i+'">Edit</button><button data-a="v" data-i="'+i+'">'+(x.visible?"Hide":"Show")+'</button><button data-a="u" data-i="'+i+'"'+(i?"":" disabled")+'>↑</button><button data-a="n" data-i="'+i+'"'+(i<rows.length-1?"":" disabled")+'>↓</button><button class="red" data-a="x" data-i="'+i+'">Delete</button></div></div></div>'}).join("")||'<div class="box">Nothing here yet. Tap <b>＋ Add new</b> above.</div>'}
 function sync(){$("undo").disabled=!hp;$("redo").disabled=hp>=H.length}
 function act(r,u){Promise.resolve(r()).then(function(res){var er=Array.isArray(res)?res.filter(function(z){return z&&z.error})[0]:res;if(er&&er.error)return toast("Could not save: "+er.error.message);H.length=hp;H.push({r:r,u:u});hp++;sync();load();toast("Saved ✓ It is live on your site. Made a mistake? Tap Undo.")})}
 $("undo").onclick=function(){if(hp>0)Promise.resolve(H[--hp].u()).then(function(){sync();load();toast("Undone ↶")})};
@@ -58,25 +69,27 @@ if(a==="e")openForm(x);
 else if(a==="v"){var ov=x.visible;act(function(){return sb.from("items").update({visible:!ov}).eq("id",x.id)},function(){return sb.from("items").update({visible:ov}).eq("id",x.id)})}
 else if(a==="u")mv(i,-1);else if(a==="n")mv(i,1);
 else if(a==="x"&&confirm("Delete \""+x.title+"\" from your site? (You can tap Undo right after.)")){var row=Object.assign({},x);act(function(){return sb.from("items").delete().eq("id",row.id)},function(){return sb.from("items").insert(row)})}};
-$("add").onclick=function(){openForm(kind==="setting"&&rows[0]?rows[0]:null)};
-function openForm(x){cur=x||null;var t=T[kind],h="<h2>"+(x?"Edit":"Add new")+" · "+t.n+"</h2>";
-t.f.forEach(function(k){var L=t.L[k]||k,P=t.P[k]||"";
-if(k==="cat")h+='<label>'+L+'<select id="cat">'+Object.keys(t.C).map(function(c){return'<option value="'+c+'">'+t.C[c]+'</option>'}).join("")+'</select></label>';
-else if(k==="img")h+='<label>'+L+(x&&x.image_url&&kind!=="setting"?'<small class="h">Your current photo stays unless you choose a new one.</small>':'')+'<input id="img" type="file" accept="'+(kind==="setting"?"application/pdf":"image/*")+'"></label>';
-else if(k==="body")h+='<label>'+L+'<textarea id="body" rows="3" placeholder="'+E(P)+'"></textarea></label>';
-else h+='<label>'+L+'<input id="'+k+'" placeholder="'+E(P)+'"></label>'});
-h+='<div style="display:flex;gap:10px;margin-top:22px"><button class="pri" type="submit">Save</button><button type="button" id="cancel">Cancel</button></div>';
-$("f").innerHTML=h;$("form").hidden=false;
-if(x)t.f.forEach(function(k){if(k==="cat")$("cat").value=x.category||"";else if(k!=="img")$(k).value=x[k]||""});
-$("cancel").onclick=function(){$("form").hidden=true}}
-$("f").onsubmit=async function(e){e.preventDefault();var t=T[kind],o={kind:kind},fl=$("img")&&$("img").files[0];
-t.f.forEach(function(k){if(k==="cat")o.category=$("cat").value;else if(k!=="img")o[k]=$(k).value.trim()});
-if(kind==="setting")o.title="resume";
+$("add").onclick=function(){openForm(null)};
+async function up(fl){var p=kind+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,6)+"-"+fl.name.replace(/[^\w.\-]/g,"_"),u=await sb.storage.from("media").upload(p,fl,{upsert:true});if(u.error){toast("Upload failed: "+u.error.message);return null}return sb.storage.from("media").getPublicUrl(p).data.publicUrl}
+function syncCaps(){G.forEach(function(z,j){var c=$("gc"+j);if(c)z.cap=c.value})}
+function galUI(){var el=$("gal");if(!el)return;el.innerHTML=G.map(function(z,j){return'<div class="item" style="margin:8px 0"><img src="'+E(S(z.src))+'" alt=""><div class="t"><input id="gc'+j+'" placeholder="Caption" value="'+E(z.cap||"")+'"><div class="acts"><button type="button" data-rm="'+j+'" class="red">Remove</button></div></div></div>'}).join("")||'<small class="h">No screenshots yet.</small>';
+el.onclick=function(e){var j=e.target.dataset.rm;if(j!=null){syncCaps();G.splice(+j,1);galUI()}};
+$("gadd").onchange=async function(e){syncCaps();var fs=[].slice.call(e.target.files);toast("Uploading "+fs.length+"…");for(var i=0;i<fs.length;i++){var u=await up(fs[i]);if(u)G.push({src:u,cap:""})}e.target.value="";galUI();toast("Added ✓ Tap Save to keep them")}}
+async function collect(t,row){var o={},ex=Object.assign({},row&&row.extra);
+for(var n=0;n<t.f.length;n++){var k=t.f[n][0],ty=t.f[n][2],el=$("f"+n),v;
+if(ty==="gal"){syncCaps();ex.gallery=G.map(function(z){return{src:z.src,cap:z.cap||""}});continue}
+if(ty==="img"||ty==="pdf"){var fl=el.files[0];if(!fl)continue;toast("Uploading…");v=await up(fl);if(!v)return null}else v=el.value.trim();
+if(k.indexOf("x.")===0)ex[k.slice(2)]=v;else o[k]=v}
+o.extra=ex;return o}
+function openForm(x){cur=x||null;G=((x&&x.extra&&x.extra.gallery)||[]).map(function(z){return{src:z.src,cap:z.cap}});var t=T[kind];
+$("f").innerHTML="<h2>"+(x?"Edit":"Add new")+" · "+t.n+"</h2>"+fields(t,x)+'<div style="display:flex;gap:10px;margin-top:22px"><button class="pri" type="submit">Save</button><button type="button" id="cancel">Cancel</button></div>';$("form").hidden=false;galUI();$("cancel").onclick=function(){$("form").hidden=true}}
+$("f").onsubmit=async function(e){e.preventDefault();var t=T[kind],o=await collect(t,cur);if(!o)return;
 if(!o.title)return toast("Please fill in the first box.");
-if(kind==="cert"&&!fl&&!(cur&&cur.image_url))return toast("Please choose a photo of the certificate.");
-if(kind==="setting"&&!fl)return toast("Please choose your PDF file.");
-if(fl){toast("Uploading…");var p=kind+"/"+Date.now()+"-"+fl.name.replace(/[^\w.\-]/g,"_"),u=await sb.storage.from("media").upload(p,fl,{upsert:true});if(u.error)return toast("Upload failed: "+u.error.message);var pu=sb.storage.from("media").getPublicUrl(p).data.publicUrl;if(kind==="setting")o.url=pu;else o.image_url=pu}
+if(kind==="cert"&&!o.image_url&&!(cur&&cur.image_url))return toast("Please choose a photo of the certificate.");
 $("form").hidden=true;
-if(cur){var old=Object.assign({},cur),id=cur.id,keys=Object.keys(o);act(function(){return sb.from("items").update(o).eq("id",id)},function(){var b={};keys.forEach(function(k){b[k]=old[k]===undefined?null:old[k]});return sb.from("items").update(b).eq("id",id)})}
-else{o.id=crypto.randomUUID();o.sort=rows.length?Math.max.apply(null,rows.map(function(r){return r.sort}))+10:10;o.visible=true;act(function(){return sb.from("items").insert(o)},function(){return sb.from("items").delete().eq("id",o.id)})}};
+if(cur){var old=Object.assign({},cur),id=cur.id,ks=Object.keys(o);act(function(){return sb.from("items").update(o).eq("id",id)},function(){var b={};ks.forEach(function(k){b[k]=old[k]===undefined?null:old[k]});return sb.from("items").update(b).eq("id",id)})}
+else{o.kind=kind;o.id=crypto.randomUUID();o.sort=rows.length?Math.max.apply(null,rows.map(function(r){return r.sort}))+10:10;o.visible=true;act(function(){return sb.from("items").insert(o)},function(){return sb.from("items").delete().eq("id",o.id)})}};
+async function saveSite(e){e.preventDefault();var t=T[kind],row=rows[0],o=await collect(t,row);if(!o)return;
+if(row){var old=Object.assign({},row.extra),id=row.id;act(function(){return sb.from("items").update({extra:o.extra}).eq("id",id)},function(){return sb.from("items").update({extra:old}).eq("id",id)})}
+else{var nid=crypto.randomUUID();act(function(){return sb.from("items").insert({id:nid,kind:"setting",title:"site",extra:o.extra,sort:100,visible:true})},function(){return sb.from("items").delete().eq("id",nid)})}}
 </script></body></html>
