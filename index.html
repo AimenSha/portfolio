@@ -107,6 +107,10 @@ ul.cert{list-style:none;padding:0;margin-top:14px;display:grid;gap:10px}ul.cert 
 .bn{position:absolute;inset:0;display:grid;place-content:center;transform:rotate(-12deg);color:#e8582b}.bn b{display:block;font:800 15cqw/.95 var(--f);letter-spacing:-.03em;text-transform:uppercase}
 [hidden]{display:none!important}
 .shc{flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:300px}.wa .qr{max-height:190px;overflow-y:auto}#shq button{flex:1 1 100%;text-align:left}
+/* mobile fix: grid items may shrink instead of stretching the page */
+.two,.lab,.bento{grid-template-columns:minmax(0,1fr)}.two>*,.lab>*,.bento>*,.card{min-width:0;max-width:100%}.shots{max-width:100%}
+@media(min-width:900px){.two.a{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.lab{grid-template-columns:repeat(3,minmax(0,1fr))}.bento{grid-template-columns:repeat(6,minmax(0,1fr))}.me{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.me{grid-template-columns:minmax(0,1fr)}h3{overflow-wrap:anywhere}.card p,.tag{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
